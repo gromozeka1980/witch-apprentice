@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpn76sjd77so7"
-path="res://.godot/imported/scarf.png-8a7fb472001159a537ec9b7c96189970.ctex"
+uid="uid://bfuo3m4no1gg0"
+path="res://.godot/imported/neck.png-e93ed267d92e2ba95ad4b20c7d64f63a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/things/scarf.png"
-dest_files=["res://.godot/imported/scarf.png-8a7fb472001159a537ec9b7c96189970.ctex"]
+source_file="res://art/apprentice/neck.png"
+dest_files=["res://.godot/imported/neck.png-e93ed267d92e2ba95ad4b20c7d64f63a.ctex"]
 
 [params]
 

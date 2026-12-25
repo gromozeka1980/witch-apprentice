@@ -11,7 +11,7 @@ const FORE := 90.0               ## elbow to the palm
 @onready var parts := {}
 var speed := 215.0
 var swing := 0.42                ## how far the legs open, in radians
-var scarf := false               ## a present from Sister Ilva
+var scarf := false               ## a present from Thessa
 var cup := 0.0                   ## seconds of drinking left
 var target := NAN
 var phase := 0.0
@@ -131,12 +131,14 @@ func _pose(dt: float) -> void:
 	far = Vector2(-s * 0.45 + 0.05, -0.2 - 0.3 * stride - 0.25 * maxf(0.0, s))
 	near = near.lerp(bend(Vector2(118, -30)) if cup > 0.0 else Vector2(-1.6, -0.35), reach)
 	parts.Scarf.position = home.Scarf + lift
+	parts.ScarfEnd.position = home.ScarfEnd + lift
 	parts.Braid.position = home.Braid + lift
 	braid = lerpf(braid, 0.16 * stride + 0.07 * sin(phase * 2.0 - 0.8) * stride + 0.02 * sin(clock * 1.3), 1.0 - exp(-8.0 * dt))
 	parts.Braid.rotation = braid
 	_feelings(dt)
 	rig.scale.x = move_toward(rig.scale.x, facing * size, dt * size * 14.0)
-	$Rig/Scarf.visible = scarf
+	parts.Scarf.visible = scarf
+	parts.ScarfEnd.visible = scarf
 	cup -= dt
 	$Rig/NearArm/Fore/Cup.visible = cup > 0.0
 	blink_in -= dt
@@ -183,11 +185,14 @@ func _feelings(dt: float) -> void:
 	# everything above the hips turns around the hips; the braid and the arms keep hanging
 	lean = lean * w + (0.08 + 0.34 * grab_low) * grab
 	var hip: Vector2 = home.Body
-	for n in ["Body", "Head", "Scarf", "NearArm", "FarArm", "Braid"]:
+	for n in ["Body", "Head", "Scarf", "ScarfEnd", "NearArm", "FarArm", "Braid"]:
 		parts[n].position = hip + (parts[n].position - hip).rotated(lean)
 	parts.Body.rotation += lean * 0.8
 	parts.Scarf.rotation = lean
+	parts.ScarfEnd.rotation = braid * 0.7        # it swings with the braid
 	parts.Head.rotation += lean * 0.6
+	parts.Neck.position = parts.Head.position
+	parts.Neck.rotation = parts.Head.rotation
 	near = near.lerp(bend(grab_at), grab)
 	far = far.lerp(Vector2(-0.35, -0.9), grab * grab_low)      # the other hand rests on her knee
 	parts.NearArm.rotation = near.x
