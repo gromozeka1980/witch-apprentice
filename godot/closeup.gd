@@ -111,7 +111,7 @@ func tap(id: String) -> void:
 	refresh()
 
 func name_of(id: String) -> String:
-	return rules.story.items[id].name if rules.story.items.has(id) else rules.story.ingredients[id]
+	return tr(rules.story.items[id].name if rules.story.items.has(id) else rules.story.ingredients[id])
 
 func buttons(list: Array) -> void:
 	for c in foot.get_children():
@@ -129,11 +129,11 @@ func refresh() -> void:
 			var has: bool = sel != "" and rules.holds("has:" + sel)
 			if note: text.text = note
 			elif sel == "": text.text = "Rows of little bottles, each with its own label. They’ve stopped whispering."
-			elif has: text.text = "%s. %s It’s in my satchel." % [name_of(sel), rules.story.items[sel].about]
+			elif has: text.text = tr("%s. %s It’s in my satchel.") % [name_of(sel), tr(rules.story.items[sel].about)]
 			else:
-				text.text = "%s. %s The label says %s" % [name_of(sel), rules.story.items[sel].about, rules.story.potions[sel]]
-				if empty: text.text += " There’s only a drop left. Someone will have to make more."
-				elif not open_: text.text += " I shouldn’t take any without a customer."
+				text.text = tr("%s. %s The label says %s") % [name_of(sel), tr(rules.story.items[sel].about), tr(rules.story.potions[sel])]
+				if empty: text.text += tr(" There’s only a drop left. Someone will have to make more.")
+				elif not open_: text.text += tr(" I shouldn’t take any without a customer.")
 			var id := sel
 			buttons([
 				["Take it", func(): rules.s.items.append(id); sound.play("pick"); refresh()] if id and open_ and not empty and not has else null,
@@ -141,15 +141,15 @@ func refresh() -> void:
 				["Step back", close]])
 		"brew":
 			var p: Dictionary = rules.pot
-			var inside: String = ", ".join(p.in.map(func(i): return "stir" if i == "stir" else name_of(i).to_lower()))
+			var inside: String = ", ".join(p.in.map(func(i): return tr("stir") if i == "stir" else name_of(i).to_lower()))
 			var special: bool = p.in.any(func(i): return i in rules.SPECIAL)
-			var so_far := "So far: %s." % inside if inside else ""
+			var so_far := tr("So far: %s.") % inside if inside else ""
 			if note: text.text = note
-			elif sel: text.text = "%s. Tap it again to add it. %s" % [name_of(sel), so_far]
+			elif sel: text.text = tr("%s. Tap it again to add it. %s") % [name_of(sel), so_far]
 			else: text.text = so_far if so_far else "The water’s warm. Pick something from the jars."
 			var id := sel
 			buttons([
-				["Add " + name_of(id).to_lower(), func(): add(id)] if id else null,
+				[tr("Add %s") % name_of(id).to_lower(), func(): add(id)] if id else null,
 				["Stir", stir],
 				["Fire: high" if p.hot else "Fire: low", func(): rules.pot.hot = not rules.pot.hot; sound.play("click"); note = ""; refresh()],
 				["Bottle it", bottle],
@@ -207,7 +207,7 @@ func bottle() -> void:
 		"draught": note = "It’s glowing. I made that! The Moonwake Draught should go on the kitchen table, where she’ll see it."
 		"oddbrew": note = "It’s purple. The recipe didn’t say purple. I’ll put it on the kitchen table and look innocent."
 		"murky": note = "It’s brown, and it’s blinking. That isn’t in the book."
-		_: note = name_of(made) + "! It even smells right."
+		_: note = tr("%s! It even smells right.") % name_of(made)
 	if not made in ["empty", "unfinished"]:
 		sound.play("gone" if made == "murky" else "spell")
 		var s := Sprite2D.new()

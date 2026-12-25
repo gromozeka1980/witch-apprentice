@@ -1,6 +1,7 @@
 extends SceneTree
 ## Plays the story on the real screen: walks, clicks, reads, chooses, brews. First: node tests/routes.js
 ## Then: godot --path godot --script check_game.gd -- grand purple      (no names = all ten routes)
+## Add  ru  to play in Russian; every text still in English is then a problem.
 ## Add a folder name with a slash to get pictures of every step:  -- grand C:/somewhere/
 var g
 var errors := []
@@ -17,10 +18,19 @@ func press(prefix: String) -> bool:
 			b.pressed.emit()
 			return true
 	return false
+func still_english() -> void:
+	if TranslationServer.get_locale() != "ru": return
+	var latin := RegEx.create_from_string("[A-Za-z]")
+	for part in [g.ui, g.closeup]:
+		for n in part.find_children("*", "Label", true, false) + part.find_children("*", "Button", true, false):
+			if n.is_visible_in_tree() and latin.search(n.atr(n.text)) and not seen.has("en" + n.text):
+				seen["en" + n.text] = true
+				bad("not Russian: " + n.text)
 ## Reads everything until she is free again. Returns "end" at an ending.
 func settle(picks: Array) -> String:
 	for i in 3000:
 		await process_frame
+		still_english()
 		if g.waiting == "ending":
 			if not press("Next"): return "end"
 		elif g.waiting == "zoom": return "zoom"
@@ -60,8 +70,10 @@ func play(steps: Array) -> String:
 					if i == "stir": press("Stir")
 					elif i == "hum": press("Hum")
 					else: g.closeup.tap(i); g.closeup.tap(i)
+				still_english()
 				if shots: await create_timer(.7).timeout; snap("%02d_brew" % n)
 				press("Bottle it")
+				still_english()
 				if not g.rules.holds("has:" + kv[0]): bad("did not brew " + kv[0])
 				if shots: await create_timer(.9).timeout; snap("%02d_bottle" % n)
 				press("Step back")
@@ -102,7 +114,7 @@ func play(steps: Array) -> String:
 		var r: String = await settle(picks)
 		if r == "zoom":
 			if shots: await create_timer(.5).timeout; snap("%02d_zoom" % n)
-			if head[0] == "potions": g.closeup.tap("lion"); press("Take it"); press("Put it back")
+			if head[0] == "potions": g.closeup.tap("lion"); still_english(); press("Take it"); still_english(); press("Put it back")
 			press("Step back")
 			r = await settle(picks)
 		if r == "stuck": return r
@@ -122,6 +134,8 @@ func go() -> void:
 	g.hurry = 40.0; g.girl.speed = 60000.0; g.sound.on = false
 	var routes: Array = JSON.parse_string(FileAccess.get_file_as_string("res://../tests/out/routes.json"))
 	var want := Array(OS.get_cmdline_user_args())
+	g.speak_language("ru" if "ru" in want else "en")
+	want.erase("ru")
 	for w in want.duplicate():
 		if w.ends_with("/"): shots = w; want.erase(w)
 	var wrong := 0

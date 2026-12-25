@@ -113,6 +113,7 @@ func button(text: String, act: Callable, size := 28) -> Button:
 
 # ---- speech ----
 func speak(name_: String, text: String) -> void:
+	text = tr(text)
 	who.text = name_
 	who.visible = name_ != ""
 	words.text = text
@@ -226,7 +227,7 @@ func open_page(title: String, lines: Array, buttons: Array) -> void:
 	v.add_child(t)
 	for l in lines:
 		var row := Label.new()
-		row.text = {"task": "•  ", "done": "✓  "}.get(l[1], "") + l[0]
+		row.text = {"task": "•  ", "done": "✓  "}.get(l[1], "") + tr(l[0])
 		style(row, 30, Color("8a7f6d") if l[1] == "done" else INK)
 		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(row)

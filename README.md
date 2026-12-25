@@ -28,6 +28,10 @@
 node tools/export-story.js
 ```
 
+**Языки.** Язык выбирается на заставке и запоминается. Русский перевод лежит в `godot/data/ru.json`: слева английская фраза, справа русская, правую можно менять как угодно. Если изменить английскую фразу в `game/*.js`, её надо поменять и слева; команда выше сама назовёт фразы без перевода. Без перевода фраза показывается по-английски.
+
+**Лицо героини.** Какая фраза вызывает смех, удивление, грусть или раздумье, записано в `godot/data/moods.json` по началу английской фразы.
+
 **Музыка** сочинена программой `tools/make-sound.py` (нужен Python с numpy). Мелодия и аккорды записаны в начале, в `MELODY` и `CHORDS`. Вальс играет в восемь партий. Почти все сначала молчат и просыпаются от добрых дел: печка будит арфу, дружба с привидением хор, спасённая кошка бас. Что от чего просыпается, записано в `WAKE` в `sound.gd`.
 
 ```
@@ -51,7 +55,8 @@ python tools/make-sound.py effects
 ```
 node tests/routes.js
 godot --headless --path godot --script check_game.gd -- grand purple     играет сама до концовки; без имён все десять путей, около 4 минут
-godot --headless --path godot --script check_save.gd                     сохранение и «Continue»
+godot --headless --path godot --script check_game.gd -- ru grand        то же по-русски; английские остатки считаются ошибкой
+godot --headless --path godot --script check_save.gd                     сохранение, «Continue» и выбранный язык
 node tests/rules-trace.js
 godot --headless --path godot --script check_rules.gd                    правила совпадают со старой версией
 godot --path godot --script check_kitchen.gd                             кухня

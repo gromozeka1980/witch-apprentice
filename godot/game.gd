@@ -6,6 +6,7 @@ const Rules := preload("res://rules.gd")
 const K := 6.0
 const SAVE := "user://save.json"
 const FOUND := "user://endings.json"
+const SETTINGS := "user://settings.json"
 ## where she stands so that she does not hide what she is doing (otherwise the place from the story)
 const BESIDE := {"kitchen/stove": 141, "shop/cauldron": 219, "neighbour/fire": 112, "library/moss": 210, "attic/teatable": 180}
 
@@ -34,6 +35,14 @@ var hurry := 1.0                 ## tests make pauses shorter
 func _ready() -> void:
 	story = Rules.read_story()
 	moods = JSON.parse_string(FileAccess.get_file_as_string("res://data/moods.json"))
+	var russian := Translation.new()
+	russian.locale = "ru"
+	var words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ru.json"))
+	for w in words:
+		russian.add_message(w, words[w].replace("-", "-\u2060"))   # never break a line inside «кто-то»
+	TranslationServer.add_translation(russian)
+	var settings = read(SETTINGS)
+	speak_language(settings.language if settings is Dictionary and settings.get("language") in ["en", "ru"] else ("ru" if OS.get_locale_language() == "ru" else "en"))
 	girl = stage.girl
 	closeup.rules = null
 	closeup.ui = ui
@@ -57,6 +66,10 @@ func write(path: String, what) -> void:
 		var f := FileAccess.open(path, FileAccess.WRITE)
 		if f:
 			f.store_string(JSON.stringify(what))
+## Buttons and labels translate themselves when their whole text is in data/ru.json; the rest uses tr().
+func speak_language(l: String) -> void:
+	TranslationServer.set_locale(l)
+
 func save() -> void:
 	rules.s.x = girl.position.x / K
 	write(SAVE, rules.s)
@@ -76,6 +89,17 @@ func title(can_continue: bool) -> void:
 	if can_continue:
 		b = [["Continue", func(): fade(func(): ui.close_page(); scene = ""; waiting = ""; bags())], ["Start again", start_again]]
 	ui.open_picture("res://art/title.webp", "The Witch’s\nApprentice", "", "", b, true)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	for l in [["en", "English"], ["ru", "Русский"]]:
+		var pick: Button = ui.button(l[1], func():
+			speak_language(l[0])
+			write(SETTINGS, {"language": l[0]})
+			sound.play("click")
+			title(can_continue), 26)
+		pick.modulate.a = 1.0 if TranslationServer.get_locale() == l[0] else 0.6
+		row.add_child(pick)
+	ui.page.get_child(1).add_child(row)
 
 func start_again() -> void:
 	fade(func():
@@ -248,7 +272,7 @@ func show_ending(id: String) -> void:
 		found.append(id)
 	write(FOUND, found)
 	scene = id; ending_step = 0; waiting = "ending"; using = ""
-	ui.set_meta("found", "The end. You have found %d of %d endings." % [found.size(), story.endings.size()])
+	ui.set_meta("found", tr("The end. You have found %d of %d endings.") % [found.size(), story.endings.size()])
 	sound.play("friend")
 	ending_page()
 
@@ -263,14 +287,14 @@ func ending_page() -> void:
 # ---- the satchel ----
 func about(id: String) -> String:
 	var o: Dictionary = story.spells.get(id, story.items.get(id, {}))
-	return o.name + (": " + o.about if o.has("about") else "")
+	return tr(o.name) + (": " + tr(o.about) if o.has("about") else "")
 
 func bags() -> void:
 	if using and not rules.holds(("has:" if story.items.has(using) else "knows:") + using):
 		using = ""
 	var slots := []
 	if rules.s.coins > 0:
-		slots.append({"id": "coin", "note": str(int(rules.s.coins)), "tip": "Coins"})
+		slots.append({"id": "coin", "note": str(int(rules.s.coins)), "tip": tr("Coins")})
 	for i in rules.s.items:
 		slots.append({"id": i, "note": "", "tip": about(i)})
 	if slots and rules.s.spells:
@@ -462,7 +486,7 @@ func _process(dt: float) -> void:
 	var words := ""
 	if free:
 		if ui.tip: words = ui.tip
-		elif spot and using: words = ("Cast %s on %s" if story.spells.has(using) else "Use %s on %s") % [about(using).split(":")[0], spot.name]
+		elif spot and using: words = tr("Cast %s on %s" if story.spells.has(using) else "Use %s on %s") % [about(using).split(":")[0], tr(spot.name)]
 		elif spot: words = spot.name
 	ui.held.visible = using != "" and free
 	ui.follow(at, words)
