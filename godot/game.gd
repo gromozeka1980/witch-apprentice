@@ -6,6 +6,8 @@ const Rules := preload("res://rules.gd")
 const K := 6.0
 const SAVE := "user://save.json"
 const FOUND := "user://endings.json"
+## where she stands so that she does not hide what she is doing (otherwise the place from the story)
+const BESIDE := {"kitchen/stove": 141, "shop/cauldron": 219, "neighbour/fire": 112, "library/moss": 210, "attic/teatable": 180}
 
 @onready var stage := $Stage
 @onready var ui := $UI
@@ -72,7 +74,6 @@ func title(can_continue: bool) -> void:
 	if can_continue:
 		b = [["Continue", func(): fade(func(): ui.close_page(); scene = ""; waiting = ""; bags())], ["Start again", start_again]]
 	ui.open_picture("res://art/title.webp", "The Witch’s\nApprentice", "", "", b, true)
-	ui.bar.hide()
 
 func start_again() -> void:
 	fade(func():
@@ -196,12 +197,13 @@ func show_page(pg: Dictionary, extra := []) -> void:
 func float_up(id: String) -> void:
 	var path := "res://art/things/%s.png" % id
 	var s: Sprite2D = stage.picture("things/" + id if ResourceLoader.exists(path) else "life/" + id, 0, 110)
-	s.position = girl.position - Vector2(0, 390)
+	s.position = girl.position - Vector2(0, 460)
 	s.z_index = 5
 	s.material = stage.shine(false)
 	stage.place.add_child(s)
 	var t := s.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	t.tween_property(s, "position:y", s.position.y - 90, .9)
+	t.tween_property(s, "position:y", s.position.y - 100, .9)
+	t.tween_interval(.7)
 	t.tween_property(s, "modulate:a", 0.0, .35)
 	t.tween_callback(s.queue_free)
 
@@ -213,7 +215,6 @@ func show_ending(id: String) -> void:
 		found.append(id)
 	write(FOUND, found)
 	scene = id; ending_step = 0; waiting = "ending"; using = ""
-	ui.bar.hide(); ui.bag.hide()
 	ui.set_meta("found", "The end. You have found %d of %d endings." % [found.size(), story.endings.size()])
 	sound.play("friend")
 	ending_page()
@@ -246,8 +247,6 @@ func bags() -> void:
 		slots.append({"id": i, "note": "" if n == null else str(int(n)), "tip": about(i)})
 	ui.fill_bag(slots, using)
 	ui.show_held(using)
-	ui.bag.visible = scene == ""
-	ui.bar.visible = scene == "" and rules.holds("awake")
 	girl.scarf = rules.holds("scarf")
 
 ## True when the click was needed to go on reading.
@@ -334,7 +333,7 @@ func _arrived() -> void:
 
 func activate(spot: Dictionary) -> void:
 	var with := using
-	go(spot.walk, func():
+	go(BESIDE.get(rules.s.room + "/" + spot.id, spot.walk), func():
 		girl.face((spot.x + spot.w / 2.0) * K)
 		using = ""
 		run(rules.use(spot.id, with)))
@@ -362,10 +361,13 @@ func click(at: Vector2) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_LEFT:
-			click(get_global_mouse_position())
+			click(get_viewport().get_canvas_transform().affine_inverse() * e.position)
 		elif e.button_index == MOUSE_BUTTON_RIGHT and waiting == "":
 			using = ""
 			bags()
+	if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE and closeup.view and not ui.page:
+		closeup.close()
+		return
 	if not (e is InputEventKey and e.pressed and not e.echo) or ui.page or closeup.view:
 		return
 	idle = 0
@@ -388,6 +390,8 @@ func _unhandled_input(e: InputEvent) -> void:
 func _process(dt: float) -> void:
 	sound.mixdown(rules, scene, dt)
 	looking -= dt
+	ui.bag.visible = scene == "" and waiting != "zoom"
+	ui.bar.visible = ui.bag.visible and rules.holds("awake")
 	var was: int = ui.words.visible_characters
 	if ui.typing(dt) and ui.words.visible_characters / 4 != was / 4:
 		sound.blip(stage.talking)

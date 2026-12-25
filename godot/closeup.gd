@@ -4,6 +4,7 @@ extends CanvasLayer
 
 signal done
 const Z := 8.0
+const Stage := preload("res://stage.gd")
 const COLORS := {"honey": Color("e0a030"), "mint": Color("6fc090"), "pepper": Color("d8402c"), "dandelion": Color("f0d040"), "yawn": Color("a8a0c0"), "milk": Color("f0ece0"), "newt": Color("5f7f5a"), "shroom": Color("c86a5a"), "salt": Color("f4f0ff"), "thyme": Color("a8c8c0"), "petal": Color("dfe4ff")}
 var rules
 var ui
@@ -51,7 +52,7 @@ func open(which: String) -> void:
 	foot.add_theme_constant_override("separation", 12)
 	v.add_child(text); v.add_child(foot); strip.add_child(v); back.add_child(strip)
 	if which == "brew":
-		flames = load("res://stage.gd").bits({"amount": 70, "lifetime": .8, "emission_shape": CPUParticles2D.EMISSION_SHAPE_RECTANGLE, "emission_rect_extents": Vector2(270, 8), "direction": Vector2(0, -1), "spread": 8.0, "gravity": Vector2(0, -160), "initial_velocity_min": 30.0, "initial_velocity_max": 110.0, "scale_amount_min": 1.2, "scale_amount_max": 2.8}, [Color(1, .9, .4, 0), Color(1, .72, .25, .5), Color(1, .3, .08, 0)])
+		flames = Stage.bits({"amount": 70, "lifetime": .8, "emission_shape": CPUParticles2D.EMISSION_SHAPE_RECTANGLE, "emission_rect_extents": Vector2(270, 8), "direction": Vector2(0, -1), "spread": 8.0, "gravity": Vector2(0, -160), "initial_velocity_min": 30.0, "initial_velocity_max": 110.0, "scale_amount_min": 1.2, "scale_amount_max": 2.8}, [Color(1, .9, .4, 0), Color(1, .72, .25, .5), Color(1, .3, .08, 0)])
 		flames.position = Vector2(100, 112) * Z
 		board.add_child(flames)
 	back.modulate.a = 0
@@ -176,13 +177,13 @@ func add(id: String) -> void:
 		if s[0] == id: from = s[1].get_center()
 	var drop := Sprite2D.new()
 	if id in rules.SPECIAL:
-		drop.texture = load("res://art/things/%s.png" % id)
+		drop.texture = Stage.art("things/%s.png" % id)
 		drop.scale = Vector2.ONE * .5
 		sel = ""
 	else:
-		drop.texture = load("res://stage.gd").glow(COLORS[id], 90)
+		drop.texture = Stage.glow(COLORS[id], 90)
 	board.add_child(drop)
-	var t := create_tween()
+	var t := drop.create_tween()
 	t.tween_method(func(k: float): drop.position = (from.lerp(Vector2(100, 55), k) - Vector2(0, sin(k * PI) * 16)) * Z, 0.0, 1.0, .5)
 	t.tween_callback(drop.queue_free)
 	note = ""
@@ -210,7 +211,7 @@ func bottle() -> void:
 	if not made in ["empty", "unfinished"]:
 		sound.play("gone" if made == "murky" else "spell")
 		var s := Sprite2D.new()
-		s.texture = load("res://art/things/%s.png" % made)
+		s.texture = Stage.art("things/%s.png" % made)
 		s.position = Vector2(100, 50) * Z
 		board.add_child(s)
 		var t := s.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -242,7 +243,7 @@ func ellipse(at: Vector2, r: Vector2, c: Color) -> void:
 	over.draw_colored_polygon(p, c)
 
 func thing(path: String, foot_at: Vector2, tall: float, c := Color.WHITE) -> void:
-	var t: Texture2D = load("res://art/things/%s.png" % path)
+	var t: Texture2D = Stage.art("things/%s.png" % path)
 	var s := Vector2(t.get_width() * tall / t.get_height(), tall) * Z
 	over.draw_texture_rect(t, Rect2(foot_at * Z - Vector2(s.x / 2, s.y), s), false, c)
 
@@ -255,14 +256,14 @@ func _draw_over() -> void:
 				if not rules.holds("has:" + s[0]):
 					thing("frog_empty" if s[0] == rules.story.emptyBottle else s[0], at, 38 + (1.5 if s[0] in [sel, hover] else 0.0), Color(1.12, 1.1, 1.05) if s[0] in [sel, hover] else Color(.92, .86, .86))
 		"brew":
-			ellipse(Vector2(101.6, 55.2), Vector2(36, 5), Color(liquid, .82))
+			ellipse(Vector2(99, 56), Vector2(36.5, 5), Color(liquid, .82))
 			ellipse(Vector2(94, 54), Vector2(16, 1.6), Color(1, 1, 1, .13))
 			if swirl > 0:
 				for k in 3:
 					var pts := PackedVector2Array()
 					for i in 14:
 						var a := clock * 9 + k * TAU / 3 + i * .13
-						pts.append((Vector2(101.6, 55.2) + Vector2(cos(a) * 26, sin(a) * 3.4)) * Z)
+						pts.append((Vector2(99, 56) + Vector2(cos(a) * 26, sin(a) * 3.4)) * Z)
 					over.draw_polyline(pts, Color(1, 1, 1, .4 * swirl), 7, true)
 			var n := 9 if rules.pot.hot else 4
 			for i in n:

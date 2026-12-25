@@ -41,7 +41,7 @@ func _ready() -> void:
 	bag.add_theme_constant_override("separation", 10)
 	bag.alignment = BoxContainer.ALIGNMENT_CENTER
 	bag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bag.offset_top = -96; bag.offset_bottom = -12
+	bag.offset_top = -80; bag.offset_bottom = -4
 	bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bar)
 	bar.add_theme_constant_override("separation", 10)
@@ -168,7 +168,7 @@ func fill_bag(slots: Array, using: String) -> void:
 		b.icon = load("res://art/things/%s.png" % s.id) if ResourceLoader.exists("res://art/things/%s.png" % s.id) else load("res://art/life/%s.png" % s.id)
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.custom_minimum_size = Vector2(84, 84)
+		b.custom_minimum_size = Vector2(76, 76)
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var on: bool = s.id == using
@@ -180,7 +180,7 @@ func fill_bag(slots: Array, using: String) -> void:
 		if s.note != "":
 			var n := Label.new(); n.text = s.note; style(n, 22, PAPER, bold)
 			n.add_theme_color_override("font_outline_color", INK); n.add_theme_constant_override("outline_size", 9)
-			n.position = Vector2(56, 50)
+			n.position = Vector2(48, 44)
 			b.add_child(n)
 		b.mouse_entered.connect(func(): tip = s.tip)
 		b.mouse_exited.connect(func(): tip = "")
@@ -275,12 +275,13 @@ func open_picture(path: String, title: String, text: String, small: String, butt
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 14)
 	for b in buttons:
-		foot.add_child(button(b[0], b[1]))
+		foot.add_child(button(b[0], b[1], 38 if big else 28))
 	var h := Label.new(); h.text = title
 	if big:
 		style(h, 92, Color("fff3d6"), bold)
 		h.add_theme_color_override("font_shadow_color", Color(.15, .05, .15, .7)); h.add_theme_constant_override("shadow_offset_y", 5)
 		h.add_theme_constant_override("line_spacing", -14)
+		v.add_theme_constant_override("separation", 34)
 		v.add_child(h)
 		v.add_child(foot)
 		v.position = Vector2(110, 120)

@@ -3,10 +3,10 @@ extends Node2D
 ## positions come from data/story.json, where a room is 320 x 180, so everything is multiplied by K.
 
 const K := 6.0
-const FLOOR_Y := 985.0
+const FLOOR_Y := 964.0
 const TALL := {"witch": 500, "baker": 440, "singer": 460, "pim": 290, "hobbin": 415, "ilva": 425, "wenna": 400, "dob": 440, "bram": 440, "oriel": 455, "thessa": 420, "fen": 400, "nettie": 370, "ghost": 330, "moss": 255, "owl": 170}
 ## width of small things in the room
-const WIDE := {"letter": 92, "cup": 74, "tin": 74, "stool": 150, "emberbook": 104, "cabinetbook": 74, "tea": 58, "duskbook": 104, "can": 130, "globe": 72, "beetle": 66, "cat": 120, "catsleep": 170, "moon": 112, "petalshut": 100, "petalopen": 150, "ghosteyes": 120}
+const WIDE := {"letter": 92, "cup": 74, "tin": 74, "stool": 150, "emberbook": 104, "cabinetbook": 74, "tea": 58, "duskbook": 104, "can": 130, "globe": 72, "beetle": 66, "cat": 120, "catsleep": 170, "moon": 112, "petalshut": 125, "petalopen": 190, "ghosteyes": 120}
 ## things that are already part of a painting
 const PAINTED := ["sleeper", "wilted", "fresh", "moondisc", "fortunetable"]
 ## which flag blends in the second painting
@@ -18,7 +18,7 @@ const FLAMES := {
 const WATER := {"glade": [1476, 925, 330, 75], "town": [1530, 700, 175, 190], "forest": [1485, 960, 170, 200]}
 const FRONT := {"bedroom": "house", "library": "house", "witchroom": "house", "town": "town", "market": "town", "forest": "forest", "glade": "forest", "garden": "forest"}
 const OUTSIDE := ["garden", "town", "market", "forest", "glade"]
-const NUDGE := {}
+const NUDGE := {"bedroom/globe": Vector2(26, 16), "bedroom/beetle": Vector2(22, 8), "attic/tea": Vector2(24, -26)}
 
 var rules
 var girl: Node2D
@@ -56,8 +56,15 @@ func _ready() -> void:
 	cam.limit_bottom = 1080
 	add_child(cam)
 
+## Small pictures stay in memory; the big paintings (.webp) come and go with their room.
+static var kept := {}
 static func art(path: String) -> Texture2D:
-	return load("res://art/" + path) if ResourceLoader.exists("res://art/" + path) else null
+	if kept.has(path):
+		return kept[path]
+	var t: Texture2D = load("res://art/" + path) if ResourceLoader.exists("res://art/" + path) else null
+	if path.ends_with(".png"):
+		kept[path] = t
+	return t
 
 ## A picture that stands on its bottom middle, so it is easy to put on a table or on the floor.
 static func picture(path: String, wide := 0.0, tall := 0.0) -> Sprite2D:
@@ -226,7 +233,7 @@ func _people(live: Node2D) -> void:
 					var s := picture("people/" + n.art, 0, TALL[n.art] * 1.05)
 					_person(n.art, s)
 					if n.art == "nettie":
-						s.position = Vector2(mid - 330, 925)
+						s.position = Vector2(mid - 215, 925)
 						live.add_child(s)
 						continue
 					# only the part above the counter can be seen
@@ -280,12 +287,14 @@ func _creatures(live: Node2D) -> void:
 		live.add_child(n)
 		hiders.append({"node": n, "full": full, "range": h.range * K, "down": 0.0, "pace": randf_range(4, 6)})
 	for i in room.crawlers.size():
+		if kitchen and i == 0:
+			continue             # its own spider hangs there
 		var kind: String = room.get("crawler", "crawler")
 		var n := picture(("life/" if kind != "crawler" else "things/") + kind, {"crawler": 52, "butterfly": 74, "moth": 74, "sparrow": 84, "beetlebug": 40}[kind])
 		n.centered = true
 		n.offset = Vector2.ZERO
 		live.add_child(n)
-		crawlers.append({"node": n, "kind": kind, "path": room.crawlers[i].map(func(p): return Vector2(p[0], p[1]) * K), "t": i * .4, "dir": 1.0, "rest": 1.0 + i, "fast": 0.0})
+		crawlers.append({"node": n, "kind": kind, "path": room.crawlers[i].map(func(p): return Vector2(p[0], p[1]) * K), "t": 0.0 if kind in ["butterfly", "moth", "sparrow"] else i * .4, "dir": 1.0, "rest": 1.0 + i, "fast": 0.0})
 
 func _air() -> void:
 	var outside := id in OUTSIDE
@@ -312,12 +321,22 @@ func _air() -> void:
 			var s := Sprite2D.new()
 			s.texture = art("rooms/front_%s_%s.png" % [FRONT[id], side])
 			s.centered = false
-			s.position.x = -210.0 if side == "left" else width - s.texture.get_width() + 210.0
+			s.name = side
 			front.add_child(s)
 		place.add_child(front)
 
 func rain() -> void:
 	var r := bits({"amount": 320, "lifetime": .7, "preprocess": .2, "emission_shape": CPUParticles2D.EMISSION_SHAPE_RECTANGLE, "emission_rect_extents": Vector2(1000, 10), "direction": Vector2(-.12, 1), "spread": 2.0, "gravity": Vector2(0, 900), "initial_velocity_min": 900.0, "initial_velocity_max": 1200.0, "scale_amount_min": .12, "scale_amount_max": .22}, [Color(.7, .85, 1, .8), Color(.7, .85, 1, .5)], false)
+	var streak := GradientTexture2D.new()
+	streak.gradient = Gradient.new()
+	streak.gradient.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE])
+	streak.fill_to = Vector2(0, 1)
+	streak.width = 3
+	streak.height = 64
+	r.texture = streak
+	r.particle_flag_align_y = true
+	r.scale_amount_min = .6
+	r.scale_amount_max = 1.2
 	r.position = Vector2(cam.get_screen_center_position().x, -30)
 	place.add_child(r)
 	await get_tree().create_timer(2.2).timeout
@@ -333,7 +352,7 @@ func sparks(at: Vector2, c := Color(1, .85, .45)) -> void:
 ## Where a speech bubble should point, in room coordinates.
 func mouth(who: String) -> Vector2:
 	if who == "":
-		return Vector2(200, 560) if not rules.holds("awake") else girl.position - Vector2(0, 372)
+		return Vector2(235, 508) if not rules.holds("awake") else girl.position - Vector2(0, 372)
 	if folk.has(who) and folk[who].node.visible:
 		return folk[who].node.position - Vector2(0, folk[who].tall + 8)
 	var sp: Dictionary = rules.story.speakers[who]
@@ -369,7 +388,12 @@ func _process(dt: float) -> void:
 		var live: Node2D = place.get_node("Live")
 		live.modulate = tint
 		if front:
-			front.position.x = (width / 2 - cam.get_screen_center_position().x) * 0.22
+			# near things slide past faster than the room, but never show where they were cut
+			var see := cam.get_screen_center_position().x
+			var half := 960.0 / cam.zoom.x
+			var out := 330.0 if id == "town" else 210.0
+			front.get_node("left").position.x = -out - (see - half) * 0.3
+			front.get_node("right").position.x = width - front.get_node("right").texture.get_width() + out + (width - half - see) * 0.3
 			front.modulate = Color(.75, .75, .85).lerp(Color.WHITE, change)
 	for t in things:
 		t[0].visible = rules.holds(t[1])
@@ -409,7 +433,7 @@ func _move_people(dt: float) -> void:
 		if who == "ghost":
 			n.position = f.home + Vector2(14 * sin(clock * 0.7), 20 * sin(clock * 1.5))
 			n.skew = 0.07 * sin(clock * 1.1)
-			n.modulate.a = 0.86
+			n.modulate = Color(1.12, 1.2, 1.35, 0.88)
 
 func _move_creatures(dt: float) -> void:
 	for h in hiders:
@@ -439,7 +463,9 @@ func _move_creatures(dt: float) -> void:
 			if c.t <= 0 or c.t >= last:
 				c.t = clampf(c.t, 0.0, last - .001)
 				c.dir = 1.0 if c.t <= 0 else -1.0
-			if c.fast <= 0 and randf() < dt * .4:
+				if flies and c.fast <= 0:
+					c.rest = randf_range(2, 6)      # wings rest only where there is something to sit on
+			if c.fast <= 0 and not flies and randf() < dt * .4:
 				c.rest = randf_range(1, 4)
 		var s: float = n.get_meta("size")
 		var way: Vector2 = (b - a) * c.dir
