@@ -4,9 +4,9 @@ extends Node2D
 
 const K := 6.0
 const FLOOR_Y := 964.0
-const TALL := {"witch": 500, "baker": 440, "singer": 460, "pim": 290, "hobbin": 415, "ilva": 425, "wenna": 400, "dob": 440, "bram": 440, "oriel": 455, "thessa": 420, "fen": 400, "nettie": 370, "ghost": 330, "moss": 255, "owl": 170}
+const TALL := {"witch": 500, "baker": 440, "singer": 460, "pim": 290, "hobbin": 415, "ilva": 425, "wenna": 400, "dob": 440, "bram": 440, "oriel": 455, "thessa": 420, "fen": 400, "nettie": 370, "ghost": 330, "moss": 235, "owl": 170}
 ## width of small things in the room
-const WIDE := {"letter": 92, "cup": 74, "tin": 74, "stool": 150, "emberbook": 104, "cabinetbook": 74, "tea": 58, "duskbook": 104, "can": 130, "globe": 72, "beetle": 66, "cat": 120, "catsleep": 170, "moon": 112, "petalshut": 125, "petalopen": 190, "ghosteyes": 120}
+const WIDE := {"letter": 92, "cup": 74, "tin": 74, "stool": 150, "emberbook": 104, "cabinetbook": 68, "tea": 58, "duskbook": 104, "can": 130, "globe": 72, "beetle": 66, "cat": 120, "catsleep": 170, "moon": 112, "petalshut": 125, "petalopen": 190, "ghosteyes": 120}
 ## things that are already part of a painting
 const PAINTED := ["sleeper", "wilted", "fresh", "moondisc", "fortunetable"]
 ## which flag blends in the second painting
@@ -21,13 +21,13 @@ const OUTSIDE := ["garden", "town", "market", "forest", "glade"]
 ## moves one thing so that it stands on the painted table, shelf or ground; a number at the end counts creatures of one room
 const NUDGE := {
 	"bedroom/globe": Vector2(-3, 14), "bedroom/beetle": Vector2(22, 8), "attic/tea": Vector2(24, -34), "kitchen/tin": Vector2(-78, 20), "kitchen/letter": Vector2(0, -14),
-	"library/emberbook": Vector2(0, -18), "library/cabinetbook": Vector2(0, 30), "forest/owl": Vector2(0, 20), "garden/can": Vector2(0, 18), "glade/petalshut": Vector2(0, 14), "glade/petalopen": Vector2(0, 14), "shrine/m3": Vector2(-24, 0),
+	"library/emberbook": Vector2(0, -18), "library/cabinetbook": Vector2(-10, 24), "library/moss": Vector2(-34, -40), "forest/owl": Vector2(0, 20), "garden/can": Vector2(0, 18), "glade/petalshut": Vector2(0, 14), "glade/petalopen": Vector2(0, 14), "shrine/m3": Vector2(-24, 0),
 	"bedroom/hiderSock0": Vector2(0, 6), "landing/hiderSock0": Vector2(0, -15), "attic/hiderSock0": Vector2(-76, -6), "neighbour/mouse0": Vector2(-40, 18), "market/mouse0": Vector2(0, -38),
 	"town/hedgehog0": Vector2(0, 42), "forest/shroom0": Vector2(-14, 34), "forest/shroom1": Vector2(0, 62), "glade/sprig0": Vector2(0, 28), "library/hiderBook0": Vector2(0, 22)}
 ## these look out of something, so their lower part never shows
 const PEEK := {"landing/hiderSock0": 0.68, "attic/hiderSock0": 0.68}
 ## no shadow: they hang, sit inside something or have only eyes
-const NO_SHADOW := ["ghosteyes", "cabinetbook", "owl", "cat", "mole", "sprig"]
+const NO_SHADOW := ["ghosteyes", "owl", "cat", "mole", "sprig"]
 ## ways of little creatures: birds and moths need something to sit on at both ends, spiders keep to the bare wall
 const PERCH := {
 	"market": [[[425, 254], [730, 254]], [[2725, 266], [3040, 266]], [[4125, 274], [4430, 274]]],
@@ -314,7 +314,8 @@ func _people(live: Node2D) -> void:
 		live.add_child(s)
 	if room.get("moss"):
 		var m := picture("people/moss", 0, TALL.moss)
-		m.position = Vector2((room.moss.x + 14) * K, (room.moss.y + 37) * K)
+		m.position = Vector2((room.moss.x + 14) * K, (room.moss.y + 37) * K) + NUDGE[id + "/moss"]
+		_shade(m)
 		_person("moss", m, true)
 		m.flip_h = true
 		live.add_child(m)
