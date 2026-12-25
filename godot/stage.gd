@@ -28,10 +28,17 @@ const NUDGE := {
 const PEEK := {"landing/hiderSock0": 0.68, "attic/hiderSock0": 0.68}
 ## no shadow: they hang, sit inside something or have only eyes
 const NO_SHADOW := ["ghosteyes", "cabinetbook", "owl", "cat", "mole", "sprig"]
-## birds, moths and bugs that need something under their feet at both ends of the way
+## ways of little creatures: birds and moths need something to sit on at both ends, spiders keep to the bare wall
 const PERCH := {
 	"market": [[[425, 254], [730, 254]], [[2725, 266], [3040, 266]], [[4125, 274], [4430, 274]]],
 	"town": [[[1752, 297], [2125, 297]], [[1203, 438], [1092, 337]]],
+	"attic": [[[360, 552], [708, 204], [900, 84]], [[1030, 255], [1290, 255]]],
+	"bathroom": [[[360, 120], [660, 180], [576, 470]]],
+	"library": [[[276, 120], [756, 120], [756, 360]], [[1272, 144], [1600, 118]]],
+	"shrine": [[[180, 160], [520, 130]]],
+	"kitchen": [[], [[1210, 380], [1210, 270], [1480, 290]]],
+	"forest": [[[1176, 120], [1176, 444], [1224, 600]], [[1760, 110], [1745, 420]]],
+	"garden": [[[840, 540], [1080, 444], [1356, 552]], [[1500, 552], [1430, 440], [1515, 372]]],
 	"glade": [[[1393, 350], [1541, 440]]]}
 
 var rules
@@ -148,10 +155,16 @@ func enter(room_id: String, at: float) -> void:
 	live.name = "Live"
 	place.add_child(live)
 	if kitchen:
-		place.move_child(live, kitchen.get_node("Spider").get_index())
+		place.move_child(live, kitchen.get_node("WindowBeam").get_index())
+	# from the wall to the viewer
 	_things(live)
-	_people(live)
-	_creatures(live)
+	if id == "market":           # the mouse sits on the crates, and those belong to the stalls
+		_people(live)
+		_hiders(live)
+	else:
+		_hiders(live)
+		_people(live)
+	_crawlers(live)
 	live.add_child(stool)
 	live.add_child(girl)
 	girl.position = Vector2(at * K, FLOOR_Y)
@@ -296,7 +309,7 @@ func _people(live: Node2D) -> void:
 	for n in room.get("npcs", []) if room.get("npcs") else []:
 		var s := picture("people/" + n.art, 0, TALL[n.art])
 		_shade(s, 164)
-		s.position = Vector2((n.x + 14) * K, (n.y + 56) * K)
+		s.position = Vector2((n.x + 14) * K, minf((n.y + 56) * K, FLOOR_Y - 10))   # a step behind her, so she is never hidden
 		_person(n.art, s, false, n.get("if"))
 		live.add_child(s)
 	if room.get("moss"):
@@ -311,7 +324,7 @@ func _people(live: Node2D) -> void:
 		_person("ghost", g, false, room.ghost.get("if"))
 		live.add_child(g)
 
-func _creatures(live: Node2D) -> void:
+func _hiders(live: Node2D) -> void:
 	for i in room.hiders.size():
 		var h: Dictionary = room.hiders[i]
 		var key := "%s/%s%d" % [id, h.art, i]
@@ -326,6 +339,8 @@ func _creatures(live: Node2D) -> void:
 			_shade(n)
 		live.add_child(n)
 		hiders.append({"node": n, "full": full, "range": h.range * K, "most": PEEK.get(key, 1.0), "down": 0.0, "pace": randf_range(4, 6)})
+
+func _crawlers(live: Node2D) -> void:
 	var ways: Array = PERCH[id] if PERCH.has(id) else room.crawlers.map(func(w): return w.map(func(p): return [p[0] * K, p[1] * K]))
 	for i in ways.size():
 		if kitchen and i == 0:
@@ -335,6 +350,8 @@ func _creatures(live: Node2D) -> void:
 		n.centered = true
 		n.offset = Vector2.ZERO
 		live.add_child(n)
+		if kind in ["crawler", "beetlebug"]:
+			live.move_child(n, 0)    # it walks on the wall, behind everybody
 		crawlers.append({"node": n, "kind": kind, "path": ways[i].map(func(p): return Vector2(p[0], p[1])), "t": 0.0 if kind in ["butterfly", "moth", "sparrow"] else i * .4, "dir": 1.0, "rest": 1.0 + i, "fast": 0.0})
 
 func _air() -> void:
