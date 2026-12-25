@@ -3,3 +3,5 @@ openai_key.txt
 godot/.godot/
 tests/out/
 __pycache__/
+tools/paint/*.png
+tools/paint/cost.txt
