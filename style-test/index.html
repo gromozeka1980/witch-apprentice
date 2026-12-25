@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Какой будет игра?</title>
+<style>
+body{margin:0;background:#132426;color:#f6eedb;font:19px/1.45 Georgia,serif}main{max-width:1200px;margin:auto;padding:28px 18px 60px}
+h1{font-size:36px;margin:0 0 6px}h2{font-size:26px;margin:44px 0 4px;color:#ffd27a}p{margin:0 0 12px;max-width:70ch}
+img{display:block;width:100%;border-radius:6px}.walk{height:240px;position:relative;overflow:hidden;background:#3c2f3a;border-radius:6px;margin:12px 0}
+.walk i{position:absolute;bottom:14px;width:155px;height:222px;background-size:620px 222px;animation:step .72s steps(4) infinite,go 9s linear infinite}
+@keyframes step{to{background-position-x:-620px}}@keyframes go{from{left:-160px}to{left:100%}}
+@media(prefers-reduced-motion:reduce){.walk i{animation:none;left:40%}}
+</style>
+<main><h1>Какой будет игра?</h1><p>Одна и та же кухня. Выбирай ту, в которой хочется жить.</p>
+<h2>Как сейчас</h2><img src="1-now.png" alt="Нынешняя кухня">
+<h2>А. Подробный пиксель-арт</h2><img src="2-pixel.png" alt="Кухня в подробном пиксель-арте"><div class="walk"><i style="background-image:url(2-pixel-walk.png)"></i></div><img src="2-pixel-poses.png" alt="Восемь поз героини в пиксель-арте" style="background:#6b5560">
+<h2>Б. Нарисованная книжка</h2><img src="3-painted.png" alt="Кухня в стиле книжной иллюстрации"><div class="walk"><i style="background-image:url(3-painted-walk.png)"></i></div><img src="3-painted-poses.png" alt="Восемь поз героини в книжном стиле" style="background:#6b5560">
+</main></html>

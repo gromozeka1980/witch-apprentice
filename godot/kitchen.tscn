@@ -1,0 +1,501 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://kitchen.gd" id="1_anvgo"]
+[ext_resource type="Shader" path="res://room.gdshader" id="2_h8ft4"]
+[ext_resource type="Texture2D" path="res://art/kitchen/lit.webp" id="3_0pf43"]
+[ext_resource type="Texture2D" path="res://art/kitchen/cold.webp" id="4_45h7f"]
+[ext_resource type="Texture2D" path="res://art/kitchen/kettle.png" id="5_trvxj"]
+[ext_resource type="Texture2D" path="res://art/kitchen/cup.png" id="6_gh3rl"]
+[ext_resource type="Texture2D" path="res://art/kitchen/herb_green.png" id="7_mwpcm"]
+[ext_resource type="Texture2D" path="res://art/kitchen/herb_lavender.png" id="8_gd6ct"]
+[ext_resource type="Texture2D" path="res://art/kitchen/herb_flowers.png" id="9_0vlrs"]
+[ext_resource type="Texture2D" path="res://art/kitchen/lamp.png" id="10_48bnl"]
+[ext_resource type="Texture2D" path="res://art/kitchen/spider.png" id="11_07d4o"]
+[ext_resource type="PackedScene" path="res://apprentice.tscn" id="12_hhmgv"]
+[ext_resource type="Script" path="res://apprentice.gd" id="13_6rgeu"]
+[ext_resource type="Texture2D" path="res://art/apprentice/head_blink.png" id="14_xfeqg"]
+[ext_resource type="Texture2D" path="res://art/kitchen/front_leaves_left.png" id="15_w46d7"]
+[ext_resource type="Texture2D" path="res://art/kitchen/front_leaves_right.png" id="16_26hb3"]
+[ext_resource type="Texture2D" path="res://art/kitchen/front_chair.png" id="17_h2km6"]
+[ext_resource type="Texture2D" path="res://art/kitchen/cat.png" id="18_6ty1x"]
+[ext_resource type="Texture2D" path="res://art/kitchen/front_pots.png" id="19_igr4s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ahdoy"]
+shader = ExtResource("2_h8ft4")
+shader_parameter/lit_tex = ExtResource("3_0pf43")
+shader_parameter/fire = null
+shader_parameter/lamp = null
+shader_parameter/firebox = null
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g64en"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_hifw6"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.82, 0.42, 1, 1, 0.82, 0.42, 0.35, 1, 0.82, 0.42, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cju4w"]
+gradient = SubResource("Gradient_hifw6")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2tnb2"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_pvubs"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.6, 0.2, 0.5, 1, 0.6, 0.2, 0.175, 1, 0.6, 0.2, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kc0dq"]
+gradient = SubResource("Gradient_pvubs")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a3rid"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_g68je"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_afdka"]
+gradient = SubResource("Gradient_g68je")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_rskxr"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.95, 0.9, 0, 1, 0.95, 0.9, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kwnde"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_7clnu"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mx1r1"]
+gradient = SubResource("Gradient_7clnu")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ll65b"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 1, 1, 0.6, 0.2, 1, 1, 0.3, 0.1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_i55lv"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_4mu54"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n1og3"]
+gradient = SubResource("Gradient_4mu54")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_vuk33"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 0.8, 1, 1, 0.7, 0.25, 1, 1, 0.3, 0.1, 0)
+
+[sub_resource type="Shader" id="Shader_a8yav"]
+code = "shader_type canvas_item;
+render_mode unshaded, blend_add;
+uniform vec4 tint : source_color = vec4(0.62, 0.78, 0.95, 0.2);
+void fragment() {
+	float side = smoothstep(0.0, 0.35, UV.x) * smoothstep(1.0, 0.65, UV.x);
+	float down = smoothstep(0.0, 0.15, UV.y) * (1.0 - UV.y);
+	COLOR = vec4(tint.rgb, tint.a * side * down);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tkq7p"]
+shader = SubResource("Shader_a8yav")
+shader_parameter/tint = null
+
+[sub_resource type="Gradient" id="Gradient_8xoug"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vn0v0"]
+gradient = SubResource("Gradient_8xoug")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_llba1"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_unh8w"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dnlpx"]
+gradient = SubResource("Gradient_unh8w")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ildy8"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.85, 0.93, 1, 0, 0.85, 0.93, 1, 0.75, 0.85, 0.93, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_f784u"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_onxvy"]
+gradient = SubResource("Gradient_f784u")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_8hig1"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bu8im"]
+gradient = SubResource("Gradient_8hig1")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_uhyn5"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4xtde"]
+gradient = SubResource("Gradient_uhyn5")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2g06s"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p8l2o"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ja5fe"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f17xw"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2tpoo"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ara7p"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.9647059, 0.93333334, 0.85882354, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 8
+
+[sub_resource type="SystemFont" id="SystemFont_n7nc3"]
+font_names = PackedStringArray("Georgia", "Noto Serif", "serif")
+
+[node name="Kitchen" type="Node2D" unique_id=2028157623]
+script = ExtResource("1_anvgo")
+
+[node name="Room" type="Sprite2D" parent="." unique_id=1731895642]
+light_mask = 2
+material = SubResource("ShaderMaterial_ahdoy")
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_45h7f")
+centered = false
+
+[node name="Mood" type="CanvasModulate" parent="." unique_id=1125074087]
+color = Color(0.62, 0.66, 0.8, 1)
+
+[node name="Kettle" type="Sprite2D" parent="." unique_id=1217524964]
+light_mask = 4
+position = Vector2(603, 497)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("5_trvxj")
+centered = false
+offset = Vector2(0, -329)
+
+[node name="Cup" type="Sprite2D" parent="." unique_id=676495754]
+light_mask = 2
+position = Vector2(1122, 645)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("6_gh3rl")
+centered = false
+offset = Vector2(0, -186)
+
+[node name="Hanging" type="Node2D" parent="." unique_id=132764768]
+
+[node name="Herb1" type="Sprite2D" parent="Hanging" unique_id=1120353892]
+light_mask = 2
+position = Vector2(804, 58)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("7_mwpcm")
+centered = false
+offset = Vector2(-98, 0)
+
+[node name="Herb2" type="Sprite2D" parent="Hanging" unique_id=1112386386]
+light_mask = 2
+position = Vector2(868, 58)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("8_gd6ct")
+centered = false
+offset = Vector2(-100, 0)
+
+[node name="Herb3" type="Sprite2D" parent="Hanging" unique_id=838898716]
+light_mask = 2
+position = Vector2(1254, 58)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("7_mwpcm")
+centered = false
+offset = Vector2(-98, 0)
+
+[node name="Herb4" type="Sprite2D" parent="Hanging" unique_id=351451020]
+light_mask = 2
+position = Vector2(1322, 58)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("9_0vlrs")
+centered = false
+offset = Vector2(-118, 0)
+
+[node name="Herb5" type="Sprite2D" parent="Hanging" unique_id=899412472]
+light_mask = 2
+position = Vector2(1450, 58)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("8_gd6ct")
+centered = false
+offset = Vector2(-100, 0)
+
+[node name="Lamp" type="Sprite2D" parent="Hanging" unique_id=1677719640]
+light_mask = 2
+position = Vector2(1060, 56)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("10_48bnl")
+centered = false
+offset = Vector2(-160, 0)
+
+[node name="Flame" type="Sprite2D" parent="Hanging/Lamp" unique_id=870921976]
+material = SubResource("CanvasItemMaterial_g64en")
+position = Vector2(0, 296)
+scale = Vector2(0.13, 0.3)
+texture = SubResource("GradientTexture2D_cju4w")
+
+[node name="Halo" type="Sprite2D" parent="Hanging/Lamp" unique_id=1646043573]
+material = SubResource("CanvasItemMaterial_2tnb2")
+position = Vector2(0, 296)
+scale = Vector2(2.2, 2.2)
+texture = SubResource("GradientTexture2D_kc0dq")
+
+[node name="Spider" type="Sprite2D" parent="." unique_id=1507316849]
+light_mask = 2
+position = Vector2(310, 175)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("11_07d4o")
+centered = false
+offset = Vector2(-119, -60)
+
+[node name="Thread" type="Line2D" parent="Spider" unique_id=1688867811]
+points = PackedVector2Array(0, -300, 0, -20)
+width = 4.0
+default_color = Color(0.8, 0.78, 0.85, 0.35)
+
+[node name="Steam" type="CPUParticles2D" parent="." unique_id=1753231623]
+material = SubResource("CanvasItemMaterial_a3rid")
+position = Vector2(762, 420)
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_afdka")
+lifetime = 3.2
+direction = Vector2(0.35, -1)
+spread = 12.0
+gravity = Vector2(4, -14)
+initial_velocity_min = 22.0
+initial_velocity_max = 40.0
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_rskxr")
+
+[node name="Embers" type="CPUParticles2D" parent="." unique_id=1946277817]
+material = SubResource("CanvasItemMaterial_kwnde")
+position = Vector2(675, 730)
+emitting = false
+amount = 7
+texture = SubResource("GradientTexture2D_mx1r1")
+lifetime = 1.6
+emission_shape = 3
+emission_rect_extents = Vector2(60, 6)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 15.0
+initial_velocity_max = 50.0
+scale_amount_min = 0.1
+scale_amount_max = 0.25
+color_ramp = SubResource("Gradient_ll65b")
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=427918576]
+material = SubResource("CanvasItemMaterial_i55lv")
+position = Vector2(675, 720)
+emitting = false
+amount = 40
+texture = SubResource("GradientTexture2D_n1og3")
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 80.0
+initial_velocity_max = 330.0
+scale_amount_min = 0.12
+scale_amount_max = 0.35
+color_ramp = SubResource("Gradient_vuk33")
+
+[node name="Apprentice" type="Node2D" parent="." unique_id=1160210276 instance=ExtResource("12_hhmgv")]
+position = Vector2(1180, 985)
+script = ExtResource("13_6rgeu")
+closed_eyes = ExtResource("14_xfeqg")
+
+[node name="WindowBeam" type="Sprite2D" parent="." unique_id=155646676]
+material = SubResource("ShaderMaterial_tkq7p")
+position = Vector2(1262, 700)
+scale = Vector2(1, 2.45)
+skew = 0.3
+texture = SubResource("GradientTexture2D_vn0v0")
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1667639754]
+material = SubResource("CanvasItemMaterial_llba1")
+position = Vector2(1255, 690)
+amount = 34
+texture = SubResource("GradientTexture2D_dnlpx")
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(170, 270)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 11.0
+scale_amount_min = 0.08
+scale_amount_max = 0.24
+color_ramp = SubResource("Gradient_ildy8")
+
+[node name="FireLight" type="PointLight2D" parent="." unique_id=905582689]
+position = Vector2(675, 690)
+color = Color(1, 0.52, 0.2, 1)
+energy = 0.5
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_onxvy")
+texture_scale = 5.2
+
+[node name="LampLight" type="PointLight2D" parent="." unique_id=323843294]
+position = Vector2(1060, 230)
+color = Color(1, 0.72, 0.4, 1)
+energy = 0.5
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_bu8im")
+texture_scale = 4.6
+
+[node name="WindowLight" type="PointLight2D" parent="." unique_id=179190761]
+position = Vector2(1350, 600)
+color = Color(0.55, 0.72, 1, 1)
+energy = 0.5
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_4xtde")
+texture_scale = 4.0
+
+[node name="Front" type="Node2D" parent="." unique_id=1800003440]
+
+[node name="LeavesLeft" type="Sprite2D" parent="Front" unique_id=1217054106]
+light_mask = 2
+material = SubResource("CanvasItemMaterial_2g06s")
+position = Vector2(-40, -10)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_w46d7")
+centered = false
+
+[node name="LeavesRight" type="Sprite2D" parent="Front" unique_id=1839680431]
+light_mask = 2
+material = SubResource("CanvasItemMaterial_p8l2o")
+position = Vector2(1591, -10)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("16_26hb3")
+centered = false
+
+[node name="Chair" type="Sprite2D" parent="Front" unique_id=1197624039]
+light_mask = 2
+material = SubResource("CanvasItemMaterial_ja5fe")
+position = Vector2(-40, 778.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("17_h2km6")
+centered = false
+
+[node name="Cat" type="Sprite2D" parent="Front" unique_id=597588701]
+light_mask = 2
+material = SubResource("CanvasItemMaterial_f17xw")
+position = Vector2(1650, 806)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("18_6ty1x")
+centered = false
+
+[node name="Pots" type="Sprite2D" parent="Front" unique_id=2145343886]
+light_mask = 2
+material = SubResource("CanvasItemMaterial_2tpoo")
+position = Vector2(1619, 740)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("19_igr4s")
+centered = false
+
+[node name="Camera" type="Camera2D" parent="." unique_id=2100851718]
+position = Vector2(960, 540)
+zoom = Vector2(1.1, 1.1)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1289538307]
+
+[node name="Bubble" type="PanelContainer" parent="UI" unique_id=782525705]
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ara7p")
+
+[node name="Words" type="Label" parent="UI/Bubble" unique_id=1873110416]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_n7nc3")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.16470589, 0.101960786, 0.1254902, 1)

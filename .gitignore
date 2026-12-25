@@ -1,0 +1,5 @@
+openai_key.txt
+*.key
+godot/.godot/
+tests/out/
+__pycache__/

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Witch's Apprentice demo</title>
+<meta name="claude:search" content="A cosy, slightly spooky point-and-click adventure game in pixel art. The player walks a witch's apprentice through a quiet house, a small town and a forest, collects items, learns spells, meets creatures and townsfolk, and gathers ingredients for a potion. Playable from start to finish with seven endings, in the style of classic point-and-click adventure games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#1d3335;--deep:#132426;--wood:#6b4331;--woodhi:#a87350;--woodlo:#38221f;--paper:#f6eedb;--ink:#2a1a20;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--paper);font:18px/1.35 'Pixelify Sans',ui-monospace,monospace;overflow-x:clip}
+button{font:inherit;color:var(--ink);background:var(--paper);border:0;min-height:44px;padding:6px 16px;cursor:pointer;box-shadow:inset 0 -4px 0 #cbb893}
+button:hover{background:#fffaf0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100%;display:grid;align-content:start;justify-content:center;grid-template-columns:min(100%,max(320px,calc((100dvh - 206px)*16/9)))}
+#stage{position:relative;overflow:hidden;background:#110c18}
+#view{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;touch-action:manipulation}
+#bubble{position:absolute;max-width:min(62%,380px);padding:8px 14px 10px;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 -4px 0 var(--paper),0 4px 0 var(--paper),0 -8px 0 -4px var(--paper)}
+#bubble p{margin:0}
+#who{font-weight:600;color:#8c3b3a}
+#who:empty{display:none}
+#bubble::after,#bubble.think::before{content:'';position:absolute;left:var(--tail);background:var(--paper)}
+#bubble.say::after{top:100%;margin-top:4px;width:8px;height:10px;box-shadow:-4px -4px 0 var(--paper),4px -4px 0 var(--paper)}
+#bubble.think{border-radius:14px}
+#bubble.think::before{top:100%;margin-top:6px;width:10px;height:6px}
+#bubble.think::after{top:100%;margin-top:14px;margin-left:-4px;width:5px;height:4px}
+#title{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(8px,2.5vw,20px);background:#110c18b0;text-align:center;padding:12px}
+h1{margin:0;font-size:clamp(30px,7vw,60px);line-height:1.05;font-weight:600;text-shadow:0 4px 0 #110c18}
+#title div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media(max-width:600px){#bubble{font-size:15px;line-height:1.2;max-width:74%;padding:5px 10px 6px}}
+</style>
+<main>
+<div id="stage">
+  <canvas id="view" width="320" height="180"></canvas>
+  <div id="bubble" hidden aria-live="polite"><p id="who"></p><p id="words"></p></div>
+  <div id="title"><h1>The Witch’s Apprentice</h1><div><button id="continue" hidden>Continue</button><button id="start">Start</button></div></div>
+</div>
+<style>
+#panel{background:var(--wood);box-shadow:inset 0 4px 0 var(--woodhi),inset 0 -4px 0 var(--woodlo);padding:10px 12px 14px}
+#bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+#label{flex:1 1 220px;margin:0;font-size:19px;min-height:26px}
+#bar button{padding:4px 12px;font-size:16px;background:var(--woodlo);color:var(--paper);box-shadow:inset 0 -3px 0 #24140f}
+#bar button:hover{background:#4c3029}
+#bags{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;margin-top:8px}
+section{background:var(--wall);box-shadow:inset 0 4px 0 var(--deep);padding:8px 10px;min-height:112px}
+#book{background:#4a2c3c;box-shadow:inset 0 4px 0 #331c2b}
+h2{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--gold)}
+section p{margin:0;font-size:15px;color:#d9cfbd}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{display:grid;justify-items:center;align-content:start;width:78px;padding:5px 3px;font-size:13px;line-height:1.1;background:#ffffff1c;color:var(--paper);box-shadow:none}
+.slot:hover{background:#ffffff33}
+.slot.on{background:var(--gold);color:var(--ink)}
+.slot canvas{width:36px;height:36px;image-rendering:pixelated}
+.slot small{font-size:13px;opacity:.85}
+#ending{padding:6px 6px 4px;min-height:150px}
+#ending h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 8px}
+#ending p{margin:0 0 10px;max-width:68ch;font-size:19px}
+#ending #ecount{font-size:16px;color:#e6d3bf}
+#ending #ecount:empty{display:none}
+#ebuttons{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){
+#panel{padding:8px 8px 12px}#label{flex-basis:100%;font-size:17px;min-height:22px}
+#bar{gap:5px}#bar button{flex:1 1 auto;padding:4px 6px;font-size:14px}
+#bags{grid-template-columns:minmax(0,1fr);gap:6px}section{min-height:88px;padding:7px 8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px}.slot{width:auto;padding:3px 2px}.slot canvas{width:32px;height:32px}
+}
+</style>
+<div id="panel">
+  <div id="bar"><p id="label" aria-live="off"></p><button id="hint">Hint</button><button id="look">Look around</button><button id="sound" aria-pressed="true">Sound on</button><button id="again">Start again</button></div>
+  <div id="bags">
+    <section aria-label="Satchel"><h2>Satchel</h2><p id="noitems">Things you pick up go here.</p><div class="slots" id="items"></div></section>
+    <section id="book" aria-label="Spells"><h2>Spells</h2><p id="nospells">You don’t know any spells yet.</p><div class="slots" id="spells"></div></section>
+  </div>
+  <div id="ending" hidden><h2 id="etitle"></h2><p id="etext" aria-live="polite"></p><p id="ecount"></p><div id="ebuttons"></div></div>
+</div>
+</main>
+<style>
+#modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#110c18c0;overflow:auto}
+#sheet{width:min(100%,460px);background:var(--paper);color:var(--ink);padding:20px 24px;box-shadow:0 0 0 4px #cbb893,0 0 0 8px var(--ink)}
+#sheet h2{font-size:26px;line-height:1.1;color:#8c3b3a;margin-bottom:10px}
+#sheet p{margin:0 0 9px}
+.task{padding-left:26px;position:relative}
+.task::before{content:'';position:absolute;left:2px;top:5px;width:12px;height:12px;border:3px solid #8a5838}
+.task.done{text-decoration:line-through}
+.task.done::before{background:#3f6e58}
+.note{color:#7a5a50}
+#mfoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#mfoot button{background:#3f6e58;color:#fffaf0;box-shadow:inset 0 -4px 0 #2d5246}
+#mfoot button:hover{background:#4d8069}
+</style>
+<style>
+#zoom{position:fixed;inset:0;display:grid;place-items:center;padding:12px;background:#110c18b8;overflow:auto}
+#zbox{width:min(100%,820px,calc((100dvh - 190px)*5/3));min-width:min(100%,300px);background:var(--wood);padding:8px;box-shadow:0 0 0 4px var(--woodhi),0 0 0 8px var(--woodlo);animation:zoomin .28s steps(6)}
+@keyframes zoomin{from{transform:scale(.25);opacity:.3}}
+#zview{display:block;width:100%;aspect-ratio:200/120;image-rendering:pixelated;touch-action:manipulation;background:#1c1420}
+#ztext{margin:8px 4px;min-height:50px}
+#ztext b{color:var(--gold);font-weight:600}
+#zbuttons{display:flex;flex-wrap:wrap;gap:6px}
+#zbuttons button{padding:4px 12px;font-size:16px}
+#zbuttons button.quiet{background:var(--woodlo);color:var(--paper);box-shadow:inset 0 -3px 0 #24140f}
+#modal{z-index:2}
+</style>
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Close-up"><div id="zbox"><canvas id="zview" width="200" height="120"></canvas><p id="ztext" aria-live="polite"></p><div id="zbuttons"></div></div></div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div id="sheet"><h2 id="mtitle"></h2><div id="mbody"></div><div id="mfoot"></div></div></div>
+<script src="game/story.js"></script>
+<script src="game/town.js"></script>
+<script src="game/engine.js"></script>
+<script src="game/art.js"></script>
+<script src="game/art-town.js"></script>
+<script src="game/zoom.js"></script>
+<script src="game/endings.js"></script>
+<script src="game/play.js"></script>
+</body>
+</html>
