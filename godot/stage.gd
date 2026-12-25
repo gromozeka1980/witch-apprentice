@@ -18,7 +18,21 @@ const FLAMES := {
 const WATER := {"glade": [1476, 925, 330, 75], "town": [1530, 700, 175, 190], "forest": [1485, 960, 170, 200]}
 const FRONT := {"bedroom": "house", "library": "house", "witchroom": "house", "town": "town", "market": "town", "forest": "forest", "glade": "forest", "garden": "forest"}
 const OUTSIDE := ["garden", "town", "market", "forest", "glade"]
-const NUDGE := {"bedroom/globe": Vector2(26, 16), "bedroom/beetle": Vector2(22, 8), "attic/tea": Vector2(24, -26)}
+## moves one thing so that it stands on the painted table, shelf or ground; a number at the end counts creatures of one room
+const NUDGE := {
+	"bedroom/globe": Vector2(-3, 14), "bedroom/beetle": Vector2(22, 8), "attic/tea": Vector2(24, -34), "kitchen/tin": Vector2(-78, 20), "kitchen/letter": Vector2(0, -14),
+	"library/emberbook": Vector2(0, -18), "library/cabinetbook": Vector2(0, 30), "forest/owl": Vector2(0, 20), "garden/can": Vector2(0, 18), "glade/petalshut": Vector2(0, 14), "glade/petalopen": Vector2(0, 14), "shrine/m3": Vector2(-24, 0),
+	"bedroom/hiderSock0": Vector2(0, 6), "landing/hiderSock0": Vector2(0, -15), "attic/hiderSock0": Vector2(-76, -6), "neighbour/mouse0": Vector2(-40, 18), "market/mouse0": Vector2(0, -38),
+	"town/hedgehog0": Vector2(0, 42), "forest/shroom0": Vector2(-14, 34), "forest/shroom1": Vector2(0, 62), "glade/sprig0": Vector2(0, 28), "library/hiderBook0": Vector2(0, 22)}
+## these look out of something, so their lower part never shows
+const PEEK := {"landing/hiderSock0": 0.68, "attic/hiderSock0": 0.68}
+## no shadow: they hang, sit inside something or have only eyes
+const NO_SHADOW := ["ghosteyes", "cabinetbook", "owl", "cat", "mole", "sprig"]
+## birds, moths and bugs that need something under their feet at both ends of the way
+const PERCH := {
+	"market": [[[425, 254], [730, 254]], [[2725, 266], [3040, 266]], [[4125, 274], [4430, 274]]],
+	"town": [[[1752, 297], [2125, 297]], [[1203, 438], [1092, 337]]],
+	"glade": [[[1393, 350], [1541, 440]]]}
 
 var rules
 var girl: Node2D
@@ -211,7 +225,13 @@ func _things(live: Node2D) -> void:
 		else:
 			n = picture(("life/" if p.art in ["cat", "beetle", "ghosteyes"] else "things/") + ("catsleep" if id == "neighbour" else p.art), WIDE["catsleep" if id == "neighbour" else p.art])
 			at += PROTO.get(p.art, Vector2(7, 14)) * K
-		n.position = at + NUDGE.get(id + "/" + p.art, Vector2.ZERO)
+		n.position = at + NUDGE.get(id + "/" + p.get("dial", p.art), Vector2.ZERO)
+		if p.art == "letter":        # it lies on the table
+			n.scale.y *= .6
+			n.skew = -.35
+		if not p.art in NO_SHADOW and not p.has("dial"):
+			_shade(n)
+		n.name = p.get("dial", p.art)
 		live.add_child(n)
 		things.append([n, p.get("if"), p.get("dial", "")])
 ## where the bottom middle of the old small pictures was
@@ -220,6 +240,25 @@ const PROTO := {"globe": Vector2(6.5, 14), "beetle": Vector2(7, 9), "letter": Ve
 func _person(who: String, n: Sprite2D, fixed := false, if_ = null) -> void:
 	n.set_meta("still", n.texture)
 	folk[who] = {"node": n, "tall": TALL[who], "still": n.texture, "talk": art("people/%s_talk.png" % who), "blink": art("people/%s_blink.png" % who), "in": randf_range(1, 4), "fixed": fixed, "turn": 1.0, "if": if_, "pace": randf_range(1.3, 1.9), "home": Vector2.ZERO}
+
+## Where a small thing is really drawn, or an empty box.
+func box_of(spot_id: String) -> Rect2:
+	for t in things:
+		if t[0].name == spot_id and t[0].visible and t[0].offset.y < 0:
+			return t[0].transform * t[0].get_rect()
+	return Rect2()
+
+## A soft shadow where it touches the ground.
+func _shade(s: Sprite2D, wide := 0.0) -> void:
+	if wide == 0:
+		wide = s.texture.get_width() * s.scale.x
+	var shadow := Sprite2D.new()
+	shadow.texture = glow(Color(.05, .02, .08, .6))
+	shadow.material = shine(false)
+	shadow.scale = Vector2(wide * 1.25 / 256, clampf(wide / 1600, .05, .1)) / s.scale
+	shadow.position.y = -3 / s.scale.y
+	shadow.show_behind_parent = true
+	s.add_child(shadow)
 
 func _people(live: Node2D) -> void:
 	for p in room.props:
@@ -234,6 +273,7 @@ func _people(live: Node2D) -> void:
 					_person(n.art, s)
 					if n.art == "nettie":
 						s.position = Vector2(mid - 215, 925)
+						_shade(s, 164)
 						live.add_child(s)
 						continue
 					# only the part above the counter can be seen
@@ -255,11 +295,7 @@ func _people(live: Node2D) -> void:
 		return
 	for n in room.get("npcs", []) if room.get("npcs") else []:
 		var s := picture("people/" + n.art, 0, TALL[n.art])
-		var shadow := Sprite2D.new()
-		shadow.texture = glow(Color(.05, .02, .08, .6)); shadow.material = shine(false)
-		shadow.scale = Vector2(.8, .1) / s.scale
-		s.add_child(shadow)
-		shadow.show_behind_parent = true
+		_shade(s, 164)
 		s.position = Vector2((n.x + 14) * K, (n.y + 56) * K)
 		_person(n.art, s, false, n.get("if"))
 		live.add_child(s)
@@ -276,17 +312,22 @@ func _people(live: Node2D) -> void:
 		live.add_child(g)
 
 func _creatures(live: Node2D) -> void:
-	for h in room.hiders:
+	for i in room.hiders.size():
+		var h: Dictionary = room.hiders[i]
+		var key := "%s/%s%d" % [id, h.art, i]
 		if kitchen:
 			break                # the kitchen has its own cat behind the pots
 		var file: String = "kitchen/cat" if h.art == "hiderSpoon" else "life/" + h.art
 		var n := picture(file, 0, 120.0 if h.art in ["shroom", "mouse"] else 150.0)
 		var full := n.texture.get_size()
 		n.region_enabled = true
-		n.position = Vector2((h.x + 13) * K, h.base * K) + NUDGE.get(id + "/" + h.art, Vector2.ZERO)
+		n.position = Vector2((h.x + 13) * K, h.base * K) + NUDGE.get(key, Vector2.ZERO)
+		if not PEEK.has(key) and not h.art in NO_SHADOW:
+			_shade(n)
 		live.add_child(n)
-		hiders.append({"node": n, "full": full, "range": h.range * K, "down": 0.0, "pace": randf_range(4, 6)})
-	for i in room.crawlers.size():
+		hiders.append({"node": n, "full": full, "range": h.range * K, "most": PEEK.get(key, 1.0), "down": 0.0, "pace": randf_range(4, 6)})
+	var ways: Array = PERCH[id] if PERCH.has(id) else room.crawlers.map(func(w): return w.map(func(p): return [p[0] * K, p[1] * K]))
+	for i in ways.size():
 		if kitchen and i == 0:
 			continue             # its own spider hangs there
 		var kind: String = room.get("crawler", "crawler")
@@ -294,7 +335,7 @@ func _creatures(live: Node2D) -> void:
 		n.centered = true
 		n.offset = Vector2.ZERO
 		live.add_child(n)
-		crawlers.append({"node": n, "kind": kind, "path": room.crawlers[i].map(func(p): return Vector2(p[0], p[1]) * K), "t": 0.0 if kind in ["butterfly", "moth", "sparrow"] else i * .4, "dir": 1.0, "rest": 1.0 + i, "fast": 0.0})
+		crawlers.append({"node": n, "kind": kind, "path": ways[i].map(func(p): return Vector2(p[0], p[1])), "t": 0.0 if kind in ["butterfly", "moth", "sparrow"] else i * .4, "dir": 1.0, "rest": 1.0 + i, "fast": 0.0})
 
 func _air() -> void:
 	var outside := id in OUTSIDE
@@ -442,7 +483,7 @@ func _move_creatures(dt: float) -> void:
 		h.down = clampf(h.down + (dt * 5.0 if near else -dt * 0.7), 0.0, 1.0)
 		var seen: float = 1.0 - h.down * h.down * (3 - 2 * h.down) + 0.012 * sin(clock * h.pace) - 0.012
 		n.visible = seen > 0.02
-		n.region_rect = Rect2(0, 0, h.full.x, h.full.y * clampf(seen, 0.02, 1.0))
+		n.region_rect = Rect2(0, 0, h.full.x, h.full.y * clampf(seen * h.most, 0.02, 1.0))
 		n.offset.y = -n.region_rect.size.y
 	var mouse := get_global_mouse_position()
 	for c in crawlers:

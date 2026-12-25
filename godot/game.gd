@@ -8,7 +8,7 @@ const SAVE := "user://save.json"
 const FOUND := "user://endings.json"
 const SETTINGS := "user://settings.json"
 ## where she stands so that she does not hide what she is doing (otherwise the place from the story)
-const BESIDE := {"kitchen/stove": 141, "shop/cauldron": 219, "neighbour/fire": 112, "library/moss": 210, "attic/teatable": 180}
+const BESIDE := {"kitchen/tin": 247, "kitchen/stove": 141, "shop/cauldron": 219, "neighbour/fire": 112, "library/moss": 210, "attic/teatable": 180}
 
 @onready var stage := $Stage
 @onready var ui := $UI
@@ -368,6 +368,8 @@ func find(at: Vector2):
 	var best = null
 	var score := 1e9
 	for s in rules.spots():
+		if stage.box_of(s.id).has_point(at):
+			return s
 		var d := Vector2(maxf(maxf(s.x - m.x, 0), m.x - s.x - s.w), maxf(maxf(s.y - m.y, 0), m.y - s.y - s.h)).length()
 		if d < 4 and d * 1e5 + s.w * s.h < score:
 			score = d * 1e5 + s.w * s.h
@@ -391,10 +393,12 @@ func _arrived() -> void:
 func activate(spot: Dictionary) -> void:
 	var with := using
 	go(BESIDE.get(rules.s.room + "/" + spot.id, spot.walk), func():
-		girl.face((spot.x + spot.w / 2.0) * K)
+		var box: Rect2 = stage.box_of(spot.id)
+		var middle := box.get_center() if box.has_area() else Vector2(spot.x + spot.w / 2.0, spot.y + spot.h / 2.0) * K
+		girl.face(middle.x)
 		using = ""
 		var on_floor: bool = spot.y >= 100 and spot.y + spot.h > 118 and spot.y + spot.h < 141
-		run(reaching(rules.use(spot.id, with), Vector2(spot.x + spot.w / 2.0, spot.y + spot.h / 2.0) * K, on_floor)))
+		run(reaching(rules.use(spot.id, with), middle, on_floor)))
 
 func click(at: Vector2) -> void:
 	idle = 0
