@@ -14,6 +14,7 @@ const BESIDE := {"kitchen/stove": 141, "shop/cauldron": 219, "neighbour/fire": 1
 @onready var closeup := $Closeup
 @onready var sound := $Sound
 var story: Dictionary
+var moods: Dictionary            ## which of her lines go with which face
 var rules
 var girl: Node2D
 var queue := []                  ## story actions still to happen
@@ -32,6 +33,7 @@ var hurry := 1.0                 ## tests make pauses shorter
 
 func _ready() -> void:
 	story = Rules.read_story()
+	moods = JSON.parse_string(FileAccess.get_file_as_string("res://data/moods.json"))
 	girl = stage.girl
 	closeup.rules = null
 	closeup.ui = ui
@@ -97,6 +99,7 @@ func run(actions: Array) -> void:
 
 func next() -> void:
 	waiting = ""
+	girl.feel("")
 	ui.quiet()
 	stage.talking = ""
 	while queue:
@@ -104,6 +107,10 @@ func next() -> void:
 		var p = a[1] if a.size() > 1 else null
 		var q = a[2] if a.size() > 2 else null
 		match a[0]:
+			"reach":
+				girl.take(p, q)
+				pause(.35)
+				return
 			"if":
 				queue = (q if rules.holds(p) else (a[3] if a.size() > 3 else [])) + queue
 				continue
@@ -181,8 +188,34 @@ func speak(who: String, text: String) -> void:
 	waiting = "bubble"
 	stage.talking = who
 	speaker = who
+	girl.feel(mood_of(text) if who == "" else "")
 	ui.speak(story.speakers[who].name if who else "", text)
 	ui.place(on_screen(stage.mouth(who)))
+
+func mood_of(text: String) -> String:
+	for m in moods:
+		for beginning in moods[m]:
+			if text.begins_with(beginning):
+				return m
+	return ""
+
+## Puts her hand out just before the first thing changes hands.
+func reaching(acts: Array, at: Vector2, low: bool) -> Array:
+	var before := -1
+	for i in acts.size():
+		match acts[i][0]:
+			"if":
+				if i > 0:
+					return acts     # the answer may still change on the way
+				var way = acts[0][2] if rules.holds(acts[0][1]) else (acts[0][3] if acts[0].size() > 3 else [])
+				return reaching(way + acts.slice(1), at, low)
+			"set":
+				if before < 0: before = i
+			"give", "take":
+				return acts.slice(0, before if before >= 0 else i) + [["reach", at, low]] + acts.slice(before if before >= 0 else i)
+			_:
+				before = -1
+	return acts
 
 func show_page(pg: Dictionary, extra := []) -> void:
 	waiting = "page"
@@ -336,7 +369,8 @@ func activate(spot: Dictionary) -> void:
 	go(BESIDE.get(rules.s.room + "/" + spot.id, spot.walk), func():
 		girl.face((spot.x + spot.w / 2.0) * K)
 		using = ""
-		run(rules.use(spot.id, with)))
+		var on_floor: bool = spot.y >= 100 and spot.y + spot.h > 118 and spot.y + spot.h < 141
+		run(reaching(rules.use(spot.id, with), Vector2(spot.x + spot.w / 2.0, spot.y + spot.h / 2.0) * K, on_floor)))
 
 func click(at: Vector2) -> void:
 	idle = 0
@@ -390,6 +424,7 @@ func _unhandled_input(e: InputEvent) -> void:
 func _process(dt: float) -> void:
 	sound.mixdown(rules, scene, dt)
 	looking -= dt
+	girl.talking = waiting == "bubble" and speaker == "" and ui.words.visible_characters >= 0
 	ui.bag.visible = scene == "" and waiting != "zoom"
 	ui.bar.visible = ui.bag.visible and rules.holds("awake")
 	var was: int = ui.words.visible_characters
