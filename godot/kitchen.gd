@@ -5,6 +5,7 @@ const FLOOR := Vector2(150, 1600)
 const STOVE := Rect2(505, 350, 330, 490)
 const STOVE_SPOT := 830.0
 
+var hosted := false              ## true when the whole game shows this kitchen as one of its rooms
 @onready var girl: Node2D = $Apprentice
 @onready var cam: Camera2D = $Camera
 @onready var room: ShaderMaterial = $Room.material
@@ -15,6 +16,13 @@ var clock := 0.0
 var hide_cat := 0.0
 
 func _ready() -> void:
+	if hosted:                   # the game brings its own apprentice, camera and bubbles
+		for n in [$Apprentice, $Camera, $UI]:
+			remove_child(n)
+			n.queue_free()
+		girl = get_parent().girl
+		cam = get_parent().cam
+		return
 	cam.position.x = clampf(girl.position.x, 873, 1047)
 	cam.reset_smoothing()
 	await get_tree().create_timer(1.2).timeout
@@ -22,7 +30,7 @@ func _ready() -> void:
 		think("The kettle’s full, but the stove is stone cold.")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if not hosted and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		click(get_global_mouse_position())
 
 func click(at: Vector2) -> void:
@@ -71,10 +79,6 @@ func think(words: String) -> void:
 
 func _process(dt: float) -> void:
 	clock += dt
-	var keys := Input.get_axis("ui_left", "ui_right")
-	if keys and not busy:
-		$UI/Bubble.hide()
-		girl.walk_to(clampf(girl.position.x + keys * 12.0, FLOOR.x, FLOOR.y))
 	# two flickers that never quite repeat
 	var f := 0.5 + 0.22 * sin(clock * 9.1) + 0.16 * sin(clock * 14.7 + 1.0) + 0.12 * sin(clock * 23.3)
 	var l := 0.5 + 0.3 * sin(clock * 5.3) + 0.2 * sin(clock * 11.9 + 2.0)
@@ -93,8 +97,16 @@ func _process(dt: float) -> void:
 	# the cat ducks behind the pots when she comes near
 	hide_cat = move_toward(hide_cat, 1.0 if girl.position.x > 1400 else 0.0, dt * (4.0 if girl.position.x > 1400 else 0.7))
 	$Front/Cat.position.y = 806 + 140 * hide_cat + 3 * sin(clock * 1.6)
-	cam.position.x = clampf(girl.position.x, 873, 1047)
 	$Front.position.x = (960 - cam.get_screen_center_position().x) * 0.4
+	if not hosted:
+		_play_alone()
+
+func _play_alone() -> void:
+	var keys := Input.get_axis("ui_left", "ui_right")
+	if keys and not busy:
+		$UI/Bubble.hide()
+		girl.walk_to(clampf(girl.position.x + keys * 12.0, FLOOR.x, FLOOR.y))
+	cam.position.x = clampf(girl.position.x, 873, 1047)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if STOVE.has_point(get_global_mouse_position()) else Input.CURSOR_ARROW)
 	var head := get_viewport().get_canvas_transform() * (girl.position + Vector2(0, -375))
 	var b: Control = $UI/Bubble

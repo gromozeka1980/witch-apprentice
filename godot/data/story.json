@@ -1,0 +1,8269 @@
+{
+ "title": "The Witch's Apprentice",
+ "start": {
+  "room": "bedroom",
+  "x": 104
+ },
+ "dials": {
+  "m1": 3,
+  "m2": 0,
+  "m3": 1,
+  "fortune": 0
+ },
+ "intro": [
+  [
+   "think",
+   "Mmh. Morning already?"
+  ],
+  [
+   "set",
+   "awake"
+  ],
+  [
+   "think",
+   "It’s so quiet. No clattering pans. No singing. No small explosions."
+  ],
+  [
+   "think",
+   "It’s never this quiet. I should check the kitchen."
+  ]
+ ],
+ "speakers": {
+  "moss": {
+   "name": "Moss",
+   "x": 243,
+   "y": 84
+  },
+  "ghost": {
+   "name": "The ghost",
+   "x": 240,
+   "y": 62
+  },
+  "under": {
+   "name": "Something under the bed",
+   "x": 50,
+   "y": 118
+  },
+  "witch": {
+   "name": "Orsolwyn",
+   "x": 232,
+   "y": 98
+  },
+  "baker": {
+   "name": "Tilda, the baker",
+   "x": 68,
+   "y": 104
+  },
+  "pim": {
+   "name": "Pim",
+   "x": 68,
+   "y": 122
+  },
+  "bram": {
+   "name": "Bram",
+   "x": 362,
+   "y": 74
+  },
+  "oriel": {
+   "name": "Madame Oriel",
+   "x": 478,
+   "y": 74
+  },
+  "thessa": {
+   "name": "Thessa",
+   "x": 594,
+   "y": 74
+  },
+  "fen": {
+   "name": "Fen",
+   "x": 710,
+   "y": 74
+  },
+  "nettie": {
+   "name": "Old Nettie",
+   "x": 826,
+   "y": 84
+  },
+  "owl": {
+   "name": "The owl",
+   "x": 396,
+   "y": 58
+  },
+  "singer": {
+   "name": "Ansel, the singer",
+   "x": 68,
+   "y": 104
+  },
+  "hobbin": {
+   "name": "Mr Hobbin",
+   "x": 230,
+   "y": 104
+  },
+  "wenna": {
+   "name": "Wenna",
+   "x": 96,
+   "y": 74
+  },
+  "dob": {
+   "name": "Dob",
+   "x": 212,
+   "y": 74
+  },
+  "ilva": {
+   "name": "Sister Ilva",
+   "x": 262,
+   "y": 104
+  },
+  "pickle": {
+   "name": "The cat",
+   "x": 152,
+   "y": 28
+  },
+  "pickle2": {
+   "name": "Pickle",
+   "x": 195,
+   "y": 112
+  }
+ },
+ "items": {
+  "letter": {
+   "name": "Witch’s letter",
+   "read": "letter"
+  },
+  "recipe": {
+   "name": "Potion recipe",
+   "read": "recipe"
+  },
+  "button": {
+   "name": "Brass button"
+  },
+  "key": {
+   "name": "Tiny key"
+  },
+  "cup": {
+   "name": "Teacup"
+  },
+  "tin": {
+   "name": "Tin of tea"
+  },
+  "stool": {
+   "name": "Step stool"
+  },
+  "can": {
+   "name": "Watering can"
+  },
+  "canfull": {
+   "name": "Full watering can"
+  },
+  "cat": {
+   "name": "Grey cat"
+  },
+  "coin": {
+   "name": "Coins"
+  },
+  "thyme": {
+   "name": "Silver thyme"
+  },
+  "salt": {
+   "name": "River salt"
+  },
+  "petal": {
+   "name": "Moonpetal"
+  },
+  "moonlamp": {
+   "name": "Moon lamp"
+  },
+  "draught": {
+   "name": "Moonwake Draught",
+   "about": "Keeps you wide awake for a whole night."
+  },
+  "oddbrew": {
+   "name": "Purple something",
+   "about": "Was meant to be a Moonwake Draught."
+  },
+  "lion": {
+   "name": "Lion’s Breath",
+   "about": "Makes you brave for a day."
+  },
+  "goodnight": {
+   "name": "Goodnight, Goodnight",
+   "about": "Gives you one deep night’s sleep."
+  },
+  "tidy": {
+   "name": "Tidy Hands",
+   "about": "Makes your handwriting neat."
+  },
+  "luck": {
+   "name": "Fortune’s Wink",
+   "about": "Brings one small bit of good luck."
+  },
+  "frog": {
+   "name": "Frog’s Goodbye",
+   "about": "Brings back a lost voice."
+  },
+  "toad": {
+   "name": "Toad for an Hour",
+   "about": "Turns you into a toad for an hour."
+  },
+  "feather": {
+   "name": "Featherfoot",
+   "about": "Makes your steps silent."
+  },
+  "warm": {
+   "name": "Pocket Summer",
+   "about": "Keeps you warm all day."
+  },
+  "spots": {
+   "name": "Spot Remover",
+   "about": "Takes out any stain."
+  },
+  "echo": {
+   "name": "The Last Word",
+   "about": "Lets you win any argument."
+  },
+  "murky": {
+   "name": "Murky something",
+   "about": "Nobody knows what it does."
+  },
+  "bun": {
+   "name": "Honey bun"
+  },
+  "gear": {
+   "name": "Brass gear"
+  },
+  "toadbook": {
+   "name": "Know Your Toads"
+  },
+  "quill": {
+   "name": "Owl feather"
+  },
+  "parcel": {
+   "name": "Soft parcel"
+  },
+  "leaves": {
+   "name": "Cup with tea leaves"
+  },
+  "tea": {
+   "name": "Hot tea",
+   "self": {
+    "label": "Drink it",
+    "other": "Give it to someone",
+    "rules": [
+     {
+      "if": [
+       "in:attic",
+       "befriended"
+      ],
+      "do": [
+       [
+        "sip"
+       ],
+       [
+        "sound",
+        "pour"
+       ],
+       [
+        "take",
+        "tea"
+       ],
+       [
+        "give",
+        "cup"
+       ],
+       [
+        "say",
+        "ghost",
+        "Cheers! Oh, this is what I laid the table for."
+       ],
+       [
+        "think",
+        "Tea with a ghost. The witch would never believe me."
+       ]
+      ]
+     },
+     {
+      "if": "in:library",
+      "do": [
+       [
+        "sip"
+       ],
+       [
+        "sound",
+        "pour"
+       ],
+       [
+        "take",
+        "tea"
+       ],
+       [
+        "give",
+        "cup"
+       ],
+       [
+        "say",
+        "moss",
+        "No slurping in the library."
+       ],
+       [
+        "think",
+        "Worth it. I still have the cup, so I can make more."
+       ]
+      ]
+     },
+     {
+      "do": [
+       [
+        "sip"
+       ],
+       [
+        "sound",
+        "pour"
+       ],
+       [
+        "take",
+        "tea"
+       ],
+       [
+        "give",
+        "cup"
+       ],
+       [
+        "think",
+        "Mmm. Warm all the way down to my boots. I still have the cup, so I can make more."
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "combine": {
+  "cup+tin": [
+   [
+    "take",
+    "cup"
+   ],
+   [
+    "give",
+    "leaves"
+   ],
+   [
+    "think",
+    "One spoonful. There’s plenty left in the tin. Now it needs hot water."
+   ]
+  ]
+ },
+ "spells": {
+  "ember": {
+   "name": "Ember",
+   "about": "Lights a small fire in a stove, lamp or cauldron.",
+   "miss": "Setting that on fire won’t help. Probably."
+  },
+  "farewell": {
+   "name": "Farewell",
+   "about": "Sends a ghost away for good.",
+   "miss": "There’s no spirit there to send away."
+  },
+  "dusk": {
+   "name": "Dusk",
+   "about": "Makes a small patch of night around something.",
+   "miss": "It doesn’t need to be darker here."
+  },
+  "rain": {
+   "name": "Rain",
+   "about": "Makes one good shower of rain, outdoors only.",
+   "miss": "That doesn’t need watering. The scroll only works once, so I’ll save it."
+  },
+  "fetch": {
+   "name": "Fetch",
+   "about": "Brings you one thing that is out of reach.",
+   "miss": "I can reach that myself. The scroll only works once, so I’ll save it."
+  }
+ },
+ "potions": {
+  "lion": "“For shaking knees and dark corridors.”",
+  "goodnight": "“One spoon, eight hours.”",
+  "tidy": "“Straight lines, even loops.”",
+  "luck": "“Works best when you’re not looking.”",
+  "frog": "“For voices that have gone for a swim.”",
+  "toad": "“Wears off. Usually.”",
+  "feather": "“Quieter steps, lighter shoes.”",
+  "warm": "“Keep away from snowmen.”",
+  "spots": "“Also removes ladybirds.”",
+  "echo": "“You will get it.”",
+  "murky": "“?”"
+ },
+ "emptyBottle": "frog",
+ "ingredients": {
+  "honey": "Honey",
+  "mint": "Mint",
+  "pepper": "Fire pepper",
+  "dandelion": "Dandelion",
+  "yawn": "Dried yawns",
+  "milk": "Moth milk",
+  "newt": "Newt buttons",
+  "shroom": "Spotted mushroom"
+ },
+ "recipes": {
+  "lion": {
+   "hot": true,
+   "steps": [
+    "dandelion",
+    "pepper",
+    "stir",
+    "stir"
+   ]
+  },
+  "frog": {
+   "hot": false,
+   "steps": [
+    "honey",
+    "mint",
+    "stir",
+    "honey"
+   ]
+  },
+  "goodnight": {
+   "hot": false,
+   "steps": [
+    "yawn",
+    "milk",
+    "stir"
+   ]
+  },
+  "toad": {
+   "hot": true,
+   "steps": [
+    "newt",
+    "newt",
+    "stir",
+    "mint"
+   ]
+  },
+  "draught": {
+   "hot": false,
+   "steps": [
+    "salt",
+    "thyme",
+    "petal",
+    "stir"
+   ]
+  }
+ },
+ "pages": {
+  "brewbook": {
+   "title": "Shop recipes",
+   "lines": [
+    {
+     "text": "Lion’s Breath. High fire. Dandelion, then fire pepper. Stir twice."
+    },
+    {
+     "text": "Frog’s Goodbye. Low fire. Honey, then mint. Stir once. Finish with more honey."
+    },
+    {
+     "text": "Goodnight, Goodnight. Low fire. Dried yawns, then moth milk. Stir once."
+    },
+    {
+     "text": "Toad for an Hour. High fire. Two newt buttons. Stir once. Add mint, step back."
+    },
+    {
+     "if": "recipe",
+     "text": "Moonwake Draught, from the library. Low fire. River salt, silver thyme, moonpetal. Stir once. Do not hum."
+    }
+   ]
+  },
+  "letter": {
+   "title": "To my apprentice",
+   "lines": [
+    {
+     "text": "I have been called away on a mission. Don’t wait up."
+    },
+    {
+     "text": "While I’m gone, please:"
+    },
+    {
+     "task": "Get rid of the ghost in the attic. It rattles.",
+     "done": "ghostdone"
+    },
+    {
+     "task": "Get the ingredients for a Moonwake Draught.",
+     "done": "gathered"
+    },
+    {
+     "task": "Water the garden.",
+     "done": "watered"
+    },
+    {
+     "text": "The shop stays closed. Be kind to the house, and it will be kind to you."
+    },
+    {
+     "text": "The Great Witch Orsolwyn"
+    },
+    {
+     "if": "catasked",
+     "task": "My note: find Pickle the cat for Mr Hobbin.",
+     "done": "catdone"
+    },
+    {
+     "if": "shrineasked",
+     "task": "My note: wake the moon in the shrine.",
+     "done": "moonlit"
+    },
+    {
+     "if": "shopopen",
+     "task": "My note: look after the customers.",
+     "done": "shopdone"
+    },
+    {
+     "if": "orielasked",
+     "task": "My note: an owl feather for Madame Oriel.",
+     "done": "globe"
+    },
+    {
+     "if": "thessaasked",
+     "task": "My note: take Thessa’s parcel to Sister Ilva.",
+     "done": "scarf"
+    },
+    {
+     "if": "fenasked",
+     "task": "My note: find Fen’s missing gear.",
+     "done": "beetle"
+    }
+   ]
+  },
+  "recipe": {
+   "title": "Moonwake Draught",
+   "lines": [
+    {
+     "text": "Keeps you wide awake for a whole night. You will need:"
+    },
+    {
+     "task": "River salt",
+     "done": "salt"
+    },
+    {
+     "task": "Silver thyme",
+     "done": "thyme"
+    },
+    {
+     "task": "A moonpetal, picked at night",
+     "done": "petal"
+    },
+    {
+     "text": "Add them in that order, over a low fire. Stir once. Do not hum."
+    }
+   ]
+  }
+ },
+ "hints": [
+  [
+   {
+    "if": "!letter",
+    "first": true,
+    "text": "The witch leaves notes on the kitchen table. Out of my room, along the landing and down the stairs."
+   }
+  ],
+  [
+   {
+    "if": "home"
+   },
+   {
+    "if": [
+     "gathered",
+     "!draught",
+     "!oddbrew"
+    ],
+    "text": "I have everything. I can leave it on the kitchen table. Or I could be brave and brew it in the shop cauldron."
+   },
+   {
+    "if": "gathered",
+    "text": "It’s brewed. If I put it on the kitchen table, she’ll come home. She always knows."
+   },
+   {
+    "if": "!recipe",
+    "text": "Moonwake Draught? I wonder what it’s made of. I should check in the library."
+   },
+   {
+    "if": "!thyme",
+    "text": "Silver thyme is an everyday herb. The market should have it, through the garden and across town. I’ll need a coin."
+   },
+   {
+    "if": "!salt",
+    "text": "Dob at the market sells river salt. He looked cold. I wonder if he’d take something hot instead of a coin."
+   },
+   {
+    "if": "!gladeseen",
+    "text": "You can’t buy a moonpetal at the market. It must grow somewhere wild. The path past the shrine goes into the forest."
+   },
+   {
+    "if": "petalopen",
+    "text": "The moonpetal is open. Now’s my chance to pick it."
+   },
+   {
+    "if": "knows:dusk",
+    "text": "The moonpetal only opens at night. Dusk makes a little patch of night. Those two should meet."
+   },
+   {
+    "if": "has:moonlamp",
+    "text": "The moonpetal wants moonlight. I happen to have some in a lamp."
+   },
+   {
+    "text": "The moonpetal only opens at night, and it’s morning. The witch might have a book about that. In her room."
+   }
+  ],
+  [
+   {
+    "if": "ghostdone"
+   },
+   {
+    "if": "!knows:ember",
+    "text": "I’ll want a light before I go poking around the attic. The library must have a book for that."
+   },
+   {
+    "if": "!lantern",
+    "text": "There’s an old lantern in the attic, up the ladder in my room. One Ember would do it."
+   },
+   {
+    "if": "!ghostmet",
+    "text": "Now that I can see the ghost, I could try talking to it."
+   },
+   {
+    "if": "has:tea",
+    "text": "The ghost is cold. Better take this tea up before it goes cold too."
+   },
+   {
+    "if": [
+     "has:leaves",
+     "!stove"
+    ],
+    "text": "The kettle’s cold. The stove needs lighting."
+   },
+   {
+    "if": "has:leaves",
+    "text": "Tea leaves, cup, hot kettle. I know how this goes."
+   },
+   {
+    "if": [
+     "has:cup",
+     "has:tin"
+    ],
+    "text": "The tea has to go in the cup before the water does."
+   },
+   {
+    "if": "has:tin",
+    "text": "I have tea. Now I need something to drink it from."
+   },
+   {
+    "if": "has:stool",
+    "text": "With this stool I could reach the tea on top of the kitchen dresser."
+   },
+   {
+    "if": "knows:fetch",
+    "text": "Fetch brings down one thing I can’t reach. The tea on the dresser, maybe."
+   },
+   {
+    "if": "knows:farewell",
+    "text": "I can say Farewell to the ghost. Or I could bring it something warm."
+   },
+   {
+    "if": "has:key",
+    "text": "A tiny key. That glass cabinet in the library has a tiny lock."
+   },
+   {
+    "text": "The ghost sounded cold and lonely. There’s tea on top of the kitchen dresser, if I had something to stand on. The shop has a stool."
+   }
+  ],
+  [
+   {
+    "if": "watered"
+   },
+   {
+    "if": "knows:rain",
+    "text": "One scroll of Rain, one thirsty garden. Easy."
+   },
+   {
+    "if": "has:canfull",
+    "text": "The can’s full. Time to water the garden before it leaks on my boots."
+   },
+   {
+    "if": "has:can",
+    "text": "The garden well has no bucket. The bathtub has a perfectly good tap, though."
+   },
+   {
+    "text": "The garden needs watering. It’s through the green door in the kitchen, and the can should be out there."
+   }
+  ],
+  [
+   {
+    "if": "catdone"
+   },
+   {
+    "if": "!catasked"
+   },
+   {
+    "if": "has:cat",
+    "text": "Pickle is heavy and not grateful. I should take him home to Mr Hobbin."
+   },
+   {
+    "if": "has:stool",
+    "text": "Mr Hobbin’s cat went into the forest. If he’s up a tree, I have a stool."
+   },
+   {
+    "text": "Mr Hobbin’s cat went into the forest. Cats go up trees. I might need Fetch, or something to stand on."
+   }
+  ],
+  [
+   {
+    "if": "moonlit"
+   },
+   {
+    "if": "!shrineasked"
+   },
+   {
+    "text": [
+     "Poor Sister Ilva, sitting there in the dark.",
+     "The stones in the shrine change when I turn them. I wonder if it matters how.",
+     "Sister Ilva said the moon has sisters among the trees. I haven’t looked very closely at the forest."
+    ]
+   }
+  ],
+  [
+   {
+    "if": "shopdone"
+   },
+   {
+    "if": "!shopopen"
+   },
+   {
+    "if": "!cust1",
+    "text": [
+     "The baker’s still waiting. I should ask her a bit more about her boy.",
+     "He’s tired, but he won’t close his eyes. What’s he need, if it isn’t sleep? I’ll look along the shelves."
+    ]
+   },
+   {
+    "if": [
+     "!cust2",
+     "has:frog"
+    ],
+    "text": "Frog’s Goodbye, freshly made. Ansel’s waiting."
+   },
+   {
+    "if": "!cust2",
+    "text": [
+     "Ansel can barely whisper. I should read the labels on the shelves.",
+     "The bottle he needs is empty. There’s a recipe book on the counter, and a cauldron that wants lighting."
+    ]
+   },
+   {
+    "text": [
+     "Pim wants something for a horrible brother. There might be more than one good answer.",
+     "I’ll look at the shelves again and think like a little sister."
+    ]
+   }
+  ],
+  [
+   {
+    "if": "globe"
+   },
+   {
+    "if": "!orielasked"
+   },
+   {
+    "if": "has:quill",
+    "text": "One owl feather for Madame Oriel."
+   },
+   {
+    "if": "has:toadbook",
+    "text": "I hope the owl likes toads."
+   },
+   {
+    "if": "owlasked",
+    "text": "A book the owl hasn’t read. Our library has shelves full of them."
+   },
+   {
+    "text": "An owl feather. That hollow tree in the forest looked lived-in."
+   }
+  ],
+  [
+   {
+    "if": "scarf"
+   },
+   {
+    "if": "!thessaasked"
+   },
+   {
+    "if": "parceldone",
+    "text": "I should tell Thessa her parcel arrived."
+   },
+   {
+    "text": "Thessa’s parcel goes to Sister Ilva, in the shrine."
+   }
+  ],
+  [
+   {
+    "if": "beetle"
+   },
+   {
+    "if": "!fenasked"
+   },
+   {
+    "if": "has:gear",
+    "text": "Fen will want his gear back."
+   },
+   {
+    "if": "has:bun",
+    "text": "I bet a mouse would trade almost anything for a honey bun."
+   },
+   {
+    "text": "Fen blames the mice for his missing gear. There’s something living in those crates."
+   }
+  ]
+ ],
+ "noHint": "I think I’ve done everything I can. The house feels pleased.",
+ "cards": {
+  "friend": {
+   "title": "A guest in the attic",
+   "lines": [
+    {
+     "text": "The rattling stops. In its place there is humming, and now and then the clink of a cup."
+    },
+    {
+     "text": "The letter said to get rid of the ghost. You decide that a guest is not the same thing as a ghost."
+    }
+   ]
+  },
+  "gone": {
+   "title": "A quiet attic",
+   "lines": [
+    {
+     "text": "The spell works just as the book promised. The rattling stops, and nothing takes its place."
+    },
+    {
+     "text": "One task done. The house is even quieter than it was this morning."
+    }
+   ]
+  }
+ },
+ "finale": [
+  {
+   "if": [
+    "draught",
+    "befriended",
+    "watered",
+    "catdone",
+    "moonlit"
+   ],
+   "id": "grand"
+  },
+  {
+   "if": "oddbrew",
+   "id": "purple"
+  },
+  {
+   "if": [
+    "befriended",
+    "catdone",
+    "moonlit"
+   ],
+   "id": "heart"
+  },
+  {
+   "if": [
+    "draught",
+    "watered"
+   ],
+   "id": "hat"
+  },
+  {
+   "if": "shopdone",
+   "id": "shop"
+  },
+  {
+   "if": [
+    "banished",
+    "watered"
+   ],
+   "id": "list"
+  },
+  {
+   "id": "enough"
+  }
+ ],
+ "endings": {
+  "grand": {
+   "title": "The Great Apprentice",
+   "lines": [
+    "The table isn’t big enough. Mr Hobbin brings a chair, Sister Ilva brings candles, and the ghost brings its own cup. Pickle sits on the potion recipe.",
+    "Orsolwyn tastes the Moonwake Draught, says nothing for a long time, and then pours two glasses.",
+    "In the morning there is a new sign over the shop. It has two names on it."
+   ]
+  },
+  "purple": {
+   "title": "Purple smoke",
+   "lines": [
+    "Orsolwyn uncorks your potion. It hums. The curtains turn purple. So does Moss.",
+    "“Interesting,” she says, and writes it down in her own book, in ink, under your name.",
+    "It wears off by Thursday. Mostly."
+   ]
+  },
+  "heart": {
+   "title": "The heart of the house",
+   "lines": [
+    "By evening the kitchen is full. Mr Hobbin has brought soup, the shrine has sent candles, and someone in the attic is singing along.",
+    "Orsolwyn looks around her noisy kitchen.",
+    "“I was gone for one day,” she says. She doesn’t sound cross."
+   ]
+  },
+  "hat": {
+   "title": "Her second-best hat",
+   "lines": [
+    "The garden stands up straight and the Moonwake Draught glows softly on the table.",
+    "Orsolwyn goes upstairs. There is some bumping about. Something falls over.",
+    "She comes back with a hat box. “It’s only my second-best,” she says. “You’ll need it for the next mission.”"
+   ]
+  },
+  "shop": {
+   "title": "Open for business",
+   "lines": [
+    "Orsolwyn counts the bottles, then counts them again. “I said closed,” she says.",
+    "Then she reads what you wrote in the shop book about each customer.",
+    "She turns the sign around herself. “Mornings only. You’re in charge.”"
+   ]
+  },
+  "list": {
+   "title": "Everything on the list",
+   "lines": [
+    "Ghost, potion, garden. All done, just as the letter asked.",
+    "Orsolwyn nods and puts the kettle on.",
+    "The two of you listen to the house. There is really nothing to hear."
+   ]
+  },
+  "enough": {
+   "title": "Good enough",
+   "lines": [
+    "Not everything on the list got done. Orsolwyn reads it through, twice.",
+    "Then she folds it up and lights the stove with it.",
+    "“The house is still standing,” she says. “That’s better than my first time.”"
+   ]
+  }
+ },
+ "rooms": {
+  "bedroom": {
+   "name": "Your room",
+   "min": 96,
+   "max": 306,
+   "dark": 0.6,
+   "lights": [
+    {
+     "x": 130,
+     "y": 66,
+     "r": 90
+    },
+    {
+     "x": 206,
+     "y": 88,
+     "r": 62,
+     "flicker": true
+    }
+   ],
+   "flames": [
+    [
+     206,
+     88
+    ]
+   ],
+   "props": [
+    {
+     "art": "sleeper",
+     "x": 16,
+     "y": 86,
+     "if": "!awake"
+    },
+    {
+     "art": "globe",
+     "x": 146,
+     "y": 78,
+     "if": "globe"
+    },
+    {
+     "art": "beetle",
+     "x": 184,
+     "y": 90,
+     "if": "beetle"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "hiderSock",
+     "x": 172,
+     "y": 134,
+     "base": 138,
+     "range": 48
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      96,
+      24
+     ],
+     [
+      160,
+      16
+     ],
+     [
+      222,
+      24
+     ],
+     [
+      222,
+      50
+     ]
+    ],
+    [
+     [
+      4,
+      60
+     ],
+     [
+      4,
+      24
+     ],
+     [
+      70,
+      20
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "under",
+     "name": "Under the bed",
+     "x": 18,
+     "y": 125,
+     "w": 66,
+     "h": 13,
+     "walk": 98,
+     "click": [
+      {
+       "if": [
+        "mossasked",
+        "!button"
+       ],
+       "do": [
+        [
+         "say",
+         "under",
+         "Mine. Shiny. Found it."
+        ],
+        [
+         "think",
+         "That’s Moss’s button. How about a swap? You can keep my left sock."
+        ],
+        [
+         "say",
+         "under",
+         "...Good sock."
+        ],
+        [
+         "set",
+         "button"
+        ],
+        [
+         "give",
+         "button"
+        ]
+       ]
+      },
+      {
+       "if": "button",
+       "do": [
+        [
+         "say",
+         "under",
+         "Sock."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Two eyes. Lots of missing socks. We have an understanding."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bed",
+     "name": "Bed",
+     "x": 8,
+     "y": 88,
+     "w": 84,
+     "h": 36,
+     "walk": 98,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Still warm. Tempting. But something’s wrong with all this quiet."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe",
+     "name": "Snow globe",
+     "x": 145,
+     "y": 76,
+     "w": 14,
+     "h": 15,
+     "walk": 148,
+     "if": "globe",
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Our house, very small. If I shake it, somebody inside shakes back."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "beetle",
+     "name": "Clockwork beetle",
+     "x": 182,
+     "y": 88,
+     "w": 16,
+     "h": 12,
+     "walk": 186,
+     "if": "beetle",
+     "click": [
+      {
+       "do": [
+        [
+         "sound",
+         "click"
+        ],
+        [
+         "think",
+         "Tick, tick, tick. It’s guarding my homework."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "name": "Window",
+     "x": 106,
+     "y": 36,
+     "w": 48,
+     "h": 56,
+     "walk": 130,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Fog all the way to the forest. The witch’s broom is gone from the gate."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "name": "Desk",
+     "x": 164,
+     "y": 80,
+     "w": 56,
+     "h": 54,
+     "walk": 192,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "My notes. “Lesson 12: never lick the spoon.” Underlined twice."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ladder",
+     "name": "Ladder to the attic",
+     "x": 230,
+     "y": 10,
+     "w": 28,
+     "h": 124,
+     "walk": 244,
+     "click": [
+      {
+       "if": "!letter",
+       "do": [
+        [
+         "think",
+         "Something’s rattling up there. I’d rather find the witch first."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "go",
+         "attic",
+         62
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "ember": [
+       {
+        "do": [
+         [
+          "think",
+          "It’s a wooden ladder. No."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "door",
+     "name": "Landing",
+     "x": 274,
+     "y": 58,
+     "w": 38,
+     "h": 72,
+     "walk": 292,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "landing",
+         26
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kitchen": {
+   "name": "Kitchen",
+   "min": 14,
+   "max": 306,
+   "dark": 0.62,
+   "lights": [
+    {
+     "x": 227,
+     "y": 82,
+     "r": 74
+    },
+    {
+     "x": 113,
+     "y": 104,
+     "r": 92,
+     "if": "stove",
+     "flicker": true
+    },
+    {
+     "x": 176,
+     "y": 46,
+     "r": 58,
+     "flicker": true
+    }
+   ],
+   "flames": [
+    [
+     176,
+     40
+    ]
+   ],
+   "fire": {
+    "x": 113,
+    "y": 118,
+    "if": "stove",
+    "steam": true
+   },
+   "npcs": [
+    {
+     "art": "witch",
+     "x": 218,
+     "y": 102,
+     "if": "home",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "art": "letter",
+     "x": 168,
+     "y": 105,
+     "if": "!letter"
+    },
+    {
+     "art": "cup",
+     "x": 188,
+     "y": 100,
+     "if": "!cup"
+    },
+    {
+     "art": "tin",
+     "x": 262,
+     "y": 38,
+     "if": "!tin"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "hiderSpoon",
+     "x": 128,
+     "y": 134,
+     "base": 140,
+     "range": 46
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      40,
+      30
+     ],
+     [
+      120,
+      18
+     ],
+     [
+      146,
+      30
+     ]
+    ],
+    [
+     [
+      284,
+      30
+     ],
+     [
+      284,
+      110
+     ],
+     [
+      248,
+      122
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "letter",
+     "name": "Letter",
+     "x": 164,
+     "y": 100,
+     "w": 20,
+     "h": 12,
+     "walk": 160,
+     "if": "!letter",
+     "click": [
+      {
+       "do": [
+        [
+         "set",
+         "letter"
+        ],
+        [
+         "give",
+         "letter"
+        ],
+        [
+         "read",
+         "letter"
+        ],
+        [
+         "think",
+         "A “mission”. That’s all she wrote."
+        ],
+        [
+         "think",
+         "And a Moonwake Draught? I wonder what it’s made of. I should check in the library."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cup",
+     "name": "Teacup",
+     "x": 186,
+     "y": 97,
+     "w": 14,
+     "h": 14,
+     "walk": 194,
+     "if": "!cup",
+     "click": [
+      {
+       "do": [
+        [
+         "set",
+         "cup"
+        ],
+        [
+         "give",
+         "cup"
+        ],
+        [
+         "think",
+         "The good cup. Only one chip in it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tin",
+     "name": "Tin on the dresser",
+     "x": 256,
+     "y": 32,
+     "w": 28,
+     "h": 22,
+     "walk": 262,
+     "if": "!tin",
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Tea! Right at the top, where I can’t reach it. I need something to stand on. Or a spell."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "stool": [
+       {
+        "do": [
+         [
+          "climb"
+         ],
+         [
+          "set",
+          "tin"
+         ],
+         [
+          "give",
+          "tin"
+         ],
+         [
+          "think",
+          "Up we go... don’t look down... got it! Tea!"
+         ],
+         [
+          "down"
+         ]
+        ]
+       }
+      ]
+     },
+     "spells": {
+      "fetch": [
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "spend",
+          "fetch"
+         ],
+         [
+          "set",
+          "tin"
+         ],
+         [
+          "give",
+          "tin"
+         ],
+         [
+          "think",
+          "Got it! And there goes the scroll, into dust."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "jars",
+     "name": "Jars",
+     "x": 148,
+     "y": 54,
+     "w": 56,
+     "h": 22,
+     "walk": 170,
+     "click": [
+      {
+       "if": "!key",
+       "do": [
+        [
+         "think",
+         "Newt buttons, dried yawns, flour... The flour jar jingles."
+        ],
+        [
+         "set",
+         "key"
+        ],
+        [
+         "give",
+         "key"
+        ],
+        [
+         "think",
+         "A tiny key. Who keeps a key in the flour?"
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "No more keys. Just flour."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stove",
+     "name": "Stove and kettle",
+     "x": 88,
+     "y": 62,
+     "w": 50,
+     "h": 72,
+     "walk": 112,
+     "click": [
+      {
+       "if": "stove",
+       "do": [
+        [
+         "think",
+         "The kettle’s singing. First cheerful sound all day."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "The kettle’s full, but the stove is stone cold."
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "ember": [
+       {
+        "if": "stove",
+        "do": [
+         [
+          "think",
+          "It’s already lit."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "set",
+          "stove"
+         ],
+         [
+          "think",
+          "There. Suddenly it feels like a kitchen again."
+         ]
+        ]
+       }
+      ]
+     },
+     "items": {
+      "leaves": [
+       {
+        "if": "stove",
+        "do": [
+         [
+          "sound",
+          "pour"
+         ],
+         [
+          "take",
+          "leaves"
+         ],
+         [
+          "give",
+          "tea"
+         ],
+         [
+          "think",
+          "Perfect. Hot tea, no explosions."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "Cold tea is a crime in this house. I need to light the stove."
+         ]
+        ]
+       }
+      ],
+      "cup": [
+       {
+        "do": [
+         [
+          "think",
+          "Just hot water? I need some tea to put in the cup first."
+         ]
+        ]
+       }
+      ],
+      "tin": [
+       {
+        "do": [
+         [
+          "think",
+          "Tea goes in a cup, not in the kettle."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "table",
+     "name": "Table",
+     "x": 146,
+     "y": 108,
+     "w": 62,
+     "h": 34,
+     "walk": 176,
+     "click": [
+      {
+       "if": "home",
+       "do": [
+        [
+         "say",
+         "witch",
+         "Feet off the table. Tea?"
+        ]
+       ]
+      },
+      {
+       "if": "gathered",
+       "do": [
+        [
+         "choose",
+         "Put everything on the table? The witch will come home, and the day will be over.",
+         [
+          [
+           "Yes, I’m ready",
+           [
+            [
+             "take",
+             "salt"
+            ],
+            [
+             "take",
+             "thyme"
+            ],
+            [
+             "take",
+             "petal"
+            ],
+            [
+             "take",
+             "draught"
+            ],
+            [
+             "take",
+             "oddbrew"
+            ],
+            [
+             "sound",
+             "bell"
+            ],
+            [
+             "set",
+             "home"
+            ],
+            [
+             "say",
+             "witch",
+             "I’m home."
+            ],
+            [
+             "think",
+             "How was the mission?"
+            ],
+            [
+             "say",
+             "witch",
+             "It was a mission."
+            ],
+            [
+             "if",
+             "draught",
+             [
+              [
+               "say",
+               "witch",
+               "You made the whole draught? Hm. Good."
+              ]
+             ],
+             [
+              [
+               "if",
+               "oddbrew",
+               [
+                [
+                 "say",
+                 "witch",
+                 "This is purple. Did you hum?"
+                ]
+               ],
+               [
+                [
+                 "say",
+                 "witch",
+                 "And you found everything. Good."
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "finale"
+            ]
+           ]
+          ],
+          [
+           "Not yet",
+           [
+            [
+             "think",
+             "There’s still a bit I want to do first."
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      },
+      {
+       "if": "!letter",
+       "do": [
+        [
+         "think",
+         "Crumbs, and a letter. That’s her handwriting."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Crumbs, still fresh. She can’t have left long ago."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "witch",
+     "name": "Orsolwyn",
+     "x": 218,
+     "y": 98,
+     "w": 28,
+     "h": 58,
+     "walk": 200,
+     "if": "home",
+     "click": [
+      {
+       "do": [
+        [
+         "say",
+         "witch",
+         "Before you ask: it was a mission."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "tea": [
+       {
+        "do": [
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "give",
+          "cup"
+         ],
+         [
+          "say",
+          "witch",
+          "Exactly the right temperature. Who taught you that? Oh. I did."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "shop",
+     "name": "Shop door",
+     "x": 46,
+     "y": 58,
+     "w": 34,
+     "h": 70,
+     "walk": 62,
+     "click": [
+      {
+       "if": "!shopseen",
+       "do": [
+        [
+         "set",
+         "shopseen"
+        ],
+        [
+         "go",
+         "shop",
+         288
+        ],
+        [
+         "think",
+         "Closed to customers. Not to me. Were those shelves whispering just now?"
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "go",
+         "shop",
+         288
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "garden",
+     "name": "Garden door",
+     "x": 210,
+     "y": 58,
+     "w": 34,
+     "h": 70,
+     "walk": 227,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "garden",
+         30
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dresser",
+     "name": "Dresser",
+     "x": 250,
+     "y": 54,
+     "w": 38,
+     "h": 80,
+     "walk": 264,
+     "click": [
+      {
+       "if": [
+        "cup",
+        "!has:cup",
+        "!has:leaves",
+        "!has:tea"
+       ],
+       "do": [
+        [
+         "give",
+         "cup"
+        ],
+        [
+         "think",
+         "I gave the good cup away. This one will do nicely."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Plates, bowls, and one spider who thinks it’s a plate."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "stool": [
+       {
+        "if": "!tin",
+        "do": [
+         [
+          "climb"
+         ],
+         [
+          "set",
+          "tin"
+         ],
+         [
+          "give",
+          "tin"
+         ],
+         [
+          "think",
+          "Up we go... don’t look down... got it! Tea!"
+         ],
+         [
+          "down"
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "Nothing else up there but dust."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "up",
+     "name": "Upstairs",
+     "x": 6,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 22,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "landing",
+         280
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "library",
+     "name": "Library",
+     "x": 290,
+     "y": 58,
+     "w": 28,
+     "h": 70,
+     "walk": 302,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "library",
+         26
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "shop": {
+   "name": "Shop",
+   "min": 14,
+   "max": 304,
+   "dark": 0.68,
+   "lights": [
+    {
+     "x": 75,
+     "y": 66,
+     "r": 92
+    },
+    {
+     "x": 288,
+     "y": 90,
+     "r": 50
+    },
+    {
+     "x": 206,
+     "y": 92,
+     "r": 104,
+     "if": "shoplamp",
+     "flicker": true
+    }
+   ],
+   "flames": [
+    {
+     "x": 206,
+     "y": 92,
+     "if": "shoplamp"
+    }
+   ],
+   "npcs": [
+    {
+     "art": "baker",
+     "x": 54,
+     "y": 108,
+     "if": [
+      "next1",
+      "!cust1"
+     ]
+    },
+    {
+     "art": "singer",
+     "x": 54,
+     "y": 108,
+     "if": [
+      "next2",
+      "!cust2"
+     ]
+    },
+    {
+     "art": "pim",
+     "x": 54,
+     "y": 108,
+     "if": [
+      "next3",
+      "!shopdone"
+     ]
+    }
+   ],
+   "fire": {
+    "x": 248,
+    "y": 134,
+    "if": "cauldronlit",
+    "small": true
+   },
+   "props": [
+    {
+     "art": "stool",
+     "x": 84,
+     "y": 121,
+     "if": "!stool"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "hiderSpoon",
+     "x": 236,
+     "y": 108,
+     "base": 110,
+     "range": 40
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      110,
+      16
+     ],
+     [
+      180,
+      14
+     ],
+     [
+      232,
+      22
+     ]
+    ],
+    [
+     [
+      4,
+      50
+     ],
+     [
+      40,
+      26
+     ],
+     [
+      104,
+      26
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "stool",
+     "name": "Step stool",
+     "x": 82,
+     "y": 119,
+     "w": 24,
+     "h": 19,
+     "walk": 108,
+     "if": "!stool",
+     "click": [
+      {
+       "do": [
+        [
+         "set",
+         "stool"
+        ],
+        [
+         "give",
+         "stool"
+        ],
+        [
+         "think",
+         "For reaching high shelves. And high dressers. I’ll borrow it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "baker",
+     "name": "Tilda, the baker",
+     "x": 54,
+     "y": 106,
+     "w": 28,
+     "h": 56,
+     "walk": 96,
+     "if": [
+      "next1",
+      "!cust1"
+     ],
+     "click": [
+      {
+       "if": "met1",
+       "do": [
+        [
+         "say",
+         "baker",
+         "He’s tired enough, poor thing. He just lies there and stares at the wardrobe."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "met1"
+        ],
+        [
+         "say",
+         "baker",
+         "You’re open! Thank goodness. My boy hasn’t slept all week. Have you got something for him?"
+        ],
+        [
+         "think",
+         "I could look on the shelves. Or make something."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "lion": [
+       {
+        "do": [
+         [
+          "sound",
+          "pick"
+         ],
+         [
+          "take",
+          "lion"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "baker",
+          "Lion’s Breath! Let the wardrobe be scared of him. Bless you, dear."
+         ],
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "set",
+          "cust1"
+         ],
+         [
+          "wait",
+          0.6
+         ],
+         [
+          "think",
+          "That went well!"
+         ],
+         [
+          "wait",
+          1.2
+         ],
+         [
+          "sound",
+          "bell"
+         ],
+         [
+          "set",
+          "next2"
+         ],
+         [
+          "wait",
+          0.4
+         ],
+         [
+          "think",
+          "Oh. There’s another one."
+         ]
+        ]
+       }
+      ],
+      "goodnight": [
+       {
+        "do": [
+         [
+          "say",
+          "baker",
+          "We tried that one. He slept, and dreamed about the wardrobe."
+         ]
+        ]
+       }
+      ],
+      "murky": [
+       {
+        "do": [
+         [
+          "say",
+          "baker",
+          "It’s... looking at me, dear."
+         ]
+        ]
+       }
+      ],
+      "potion": [
+       {
+        "do": [
+         [
+          "say",
+          "baker",
+          "That’s kind, but I don’t think that’s what’s keeping him awake."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "say",
+          "baker",
+          "Not for me, dear. I’d never sleep either."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "singer",
+     "name": "Ansel, the singer",
+     "x": 54,
+     "y": 106,
+     "w": 28,
+     "h": 56,
+     "walk": 96,
+     "if": [
+      "next2",
+      "!cust2"
+     ],
+     "click": [
+      {
+       "if": "met2",
+       "do": [
+        [
+         "say",
+         "singer",
+         "(whispering) It feels like something’s sitting in there. Something with legs."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "met2"
+        ],
+        [
+         "say",
+         "singer",
+         "(whispering) Shrine. Tonight. Big song. This is all that comes out."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "frog": [
+       {
+        "do": [
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "take",
+          "frog"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "singer",
+          "Ribbit. Ahem. LAAAA! It’s gone! You made this yourself?"
+         ],
+         [
+          "think",
+          "I did!"
+         ],
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "set",
+          "cust2"
+         ],
+         [
+          "wait",
+          1.8
+         ],
+         [
+          "sound",
+          "bell"
+         ],
+         [
+          "set",
+          "next3"
+         ],
+         [
+          "wait",
+          0.4
+         ],
+         [
+          "think",
+          "There goes the bell again."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "say",
+          "singer",
+          "(whispering) Lovely. But it only makes it hop."
+         ]
+        ]
+       }
+      ],
+      "echo": [
+       {
+        "do": [
+         [
+          "say",
+          "singer",
+          "(whispering) I need all the words, not just the last."
+         ]
+        ]
+       }
+      ],
+      "murky": [
+       {
+        "do": [
+         [
+          "say",
+          "singer",
+          "(whispering) I’ll stay quiet, thanks."
+         ]
+        ]
+       }
+      ],
+      "potion": [
+       {
+        "do": [
+         [
+          "say",
+          "singer",
+          "(shakes his head and points at his throat)"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "pim",
+     "name": "Pim",
+     "x": 54,
+     "y": 124,
+     "w": 28,
+     "h": 38,
+     "walk": 96,
+     "if": [
+      "next3",
+      "!shopdone"
+     ],
+     "click": [
+      {
+       "if": "met3",
+       "do": [
+        [
+         "say",
+         "pim",
+         "He put worms in my shoes. Twice. I’ve got one coin and it’s only a bit sticky."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "met3"
+        ],
+        [
+         "say",
+         "pim",
+         "Are you a real witch? I need something for my brother. He’s horrible."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "toad": [
+       {
+        "do": [
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "take",
+          "toad"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "pim",
+          "A TOAD? For a whole HOUR? You’re the best witch in the world."
+         ],
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "set",
+          "shopdone"
+         ],
+         [
+          "wait",
+          1
+         ],
+         [
+          "take",
+          "lion"
+         ],
+         [
+          "take",
+          "goodnight"
+         ],
+         [
+          "take",
+          "tidy"
+         ],
+         [
+          "take",
+          "luck"
+         ],
+         [
+          "take",
+          "frog"
+         ],
+         [
+          "take",
+          "toad"
+         ],
+         [
+          "take",
+          "feather"
+         ],
+         [
+          "take",
+          "warm"
+         ],
+         [
+          "take",
+          "spots"
+         ],
+         [
+          "take",
+          "echo"
+         ],
+         [
+          "take",
+          "murky"
+         ],
+         [
+          "think",
+          "Three happy customers. I’ll put the rest back and close up before she finds out."
+         ]
+        ]
+       }
+      ],
+      "lion": [
+       {
+        "do": [
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "take",
+          "lion"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "pim",
+          "So I’d be brave enough to tell him to stop? ...Huh. I could do that."
+         ],
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "set",
+          "shopdone"
+         ],
+         [
+          "wait",
+          1
+         ],
+         [
+          "take",
+          "lion"
+         ],
+         [
+          "take",
+          "goodnight"
+         ],
+         [
+          "take",
+          "tidy"
+         ],
+         [
+          "take",
+          "luck"
+         ],
+         [
+          "take",
+          "frog"
+         ],
+         [
+          "take",
+          "toad"
+         ],
+         [
+          "take",
+          "feather"
+         ],
+         [
+          "take",
+          "warm"
+         ],
+         [
+          "take",
+          "spots"
+         ],
+         [
+          "take",
+          "echo"
+         ],
+         [
+          "take",
+          "murky"
+         ],
+         [
+          "think",
+          "Three happy customers. I’ll put the rest back and close up before she finds out."
+         ]
+        ]
+       }
+      ],
+      "luck": [
+       {
+        "do": [
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "take",
+          "luck"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "pim",
+          "So the worms might end up in HIS shoes? Hee hee."
+         ],
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "set",
+          "shopdone"
+         ],
+         [
+          "wait",
+          1
+         ],
+         [
+          "take",
+          "lion"
+         ],
+         [
+          "take",
+          "goodnight"
+         ],
+         [
+          "take",
+          "tidy"
+         ],
+         [
+          "take",
+          "luck"
+         ],
+         [
+          "take",
+          "frog"
+         ],
+         [
+          "take",
+          "toad"
+         ],
+         [
+          "take",
+          "feather"
+         ],
+         [
+          "take",
+          "warm"
+         ],
+         [
+          "take",
+          "spots"
+         ],
+         [
+          "take",
+          "echo"
+         ],
+         [
+          "take",
+          "murky"
+         ],
+         [
+          "think",
+          "Three happy customers. I’ll put the rest back and close up before she finds out."
+         ]
+        ]
+       }
+      ],
+      "echo": [
+       {
+        "do": [
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "take",
+          "echo"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "pim",
+          "I’d win every argument? Forever? Oh, he’s going to hate this."
+         ],
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "set",
+          "shopdone"
+         ],
+         [
+          "wait",
+          1
+         ],
+         [
+          "take",
+          "lion"
+         ],
+         [
+          "take",
+          "goodnight"
+         ],
+         [
+          "take",
+          "tidy"
+         ],
+         [
+          "take",
+          "luck"
+         ],
+         [
+          "take",
+          "frog"
+         ],
+         [
+          "take",
+          "toad"
+         ],
+         [
+          "take",
+          "feather"
+         ],
+         [
+          "take",
+          "warm"
+         ],
+         [
+          "take",
+          "spots"
+         ],
+         [
+          "take",
+          "echo"
+         ],
+         [
+          "take",
+          "murky"
+         ],
+         [
+          "think",
+          "Three happy customers. I’ll put the rest back and close up before she finds out."
+         ]
+        ]
+       }
+      ],
+      "goodnight": [
+       {
+        "do": [
+         [
+          "say",
+          "pim",
+          "He’s already nice when he’s asleep. That’s the problem."
+         ]
+        ]
+       }
+      ],
+      "murky": [
+       {
+        "do": [
+         [
+          "say",
+          "pim",
+          "Ooh, gross. Can I just look at it?"
+         ]
+        ]
+       }
+      ],
+      "potion": [
+       {
+        "do": [
+         [
+          "say",
+          "pim",
+          "Boring!"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "bell",
+     "name": "Counter bell",
+     "x": 146,
+     "y": 94,
+     "w": 14,
+     "h": 12,
+     "walk": 152,
+     "click": [
+      {
+       "do": [
+        [
+         "sound",
+         "bell"
+        ],
+        [
+         "think",
+         "Ding! ... No one came. Something in the cauldron giggled, though."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp",
+     "name": "Oil lamp",
+     "x": 199,
+     "y": 84,
+     "w": 15,
+     "h": 21,
+     "walk": 204,
+     "click": [
+      {
+       "if": "shoplamp",
+       "do": [
+        [
+         "think",
+         "Cosy. It almost looks open."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "The counter lamp. It hasn’t been lit today."
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "ember": [
+       {
+        "if": "shoplamp",
+        "do": [
+         [
+          "think",
+          "It’s already lit."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "set",
+          "shoplamp"
+         ],
+         [
+          "think",
+          "That’s better. The bottles look much friendlier now."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "potions",
+     "name": "Potion shelves",
+     "x": 118,
+     "y": 22,
+     "w": 106,
+     "h": 62,
+     "walk": 170,
+     "click": [
+      {
+       "do": [
+        [
+         "zoom",
+         "shelf"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "x": 124,
+     "y": 104,
+     "w": 100,
+     "h": 34,
+     "walk": 178,
+     "click": [
+      {
+       "if": "!letter",
+       "do": [
+        [
+         "think",
+         "The shop book is open. Today’s page is mostly one very large blot."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "The shop book. Today’s page says “Mission”, and then a very large blot. The recipes are at the back."
+        ],
+        [
+         "read",
+         "brewbook"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cauldron",
+     "name": "Cauldron",
+     "x": 230,
+     "y": 104,
+     "w": 36,
+     "h": 34,
+     "walk": 246,
+     "click": [
+      {
+       "if": "cauldronlit",
+       "do": [
+        [
+         "zoom",
+         "brew"
+        ]
+       ]
+      },
+      {
+       "if": "letter",
+       "do": [
+        [
+         "think",
+         "Half price, “only slightly haunted”. I could brew something in it, if there were a fire underneath."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Half price, “only slightly haunted”. It has been here for as long as I have."
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "ember": [
+       {
+        "if": "cauldronlit",
+        "do": [
+         [
+          "think",
+          "It’s warm already."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "set",
+          "cauldronlit"
+         ],
+         [
+          "think",
+          "A nice low fire. Something inside said “ooh”."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "shopwindow",
+     "name": "Shop window",
+     "x": 44,
+     "y": 38,
+     "w": 62,
+     "h": 62,
+     "walk": 76,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "The town’s barely awake. Nobody is waiting outside, luckily."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "front",
+     "name": "Front door",
+     "x": 6,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 24,
+     "click": [
+      {
+       "if": "shopdone",
+       "do": [
+        [
+         "think",
+         "Closed again. Nobody needs to know."
+        ]
+       ]
+      },
+      {
+       "if": "shopopen",
+       "do": [
+        [
+         "think",
+         "There’s someone waiting. I should see to them first."
+        ]
+       ]
+      },
+      {
+       "if": "!letter",
+       "do": [
+        [
+         "think",
+         "Bolted, with the sign turned to “closed”. Where is everybody?"
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "choose",
+         "The letter says the shop stays closed. Open it anyway?",
+         [
+          [
+           "Turn the sign around",
+           [
+            [
+             "sound",
+             "bell"
+            ],
+            [
+             "set",
+             "shopopen"
+            ],
+            [
+             "think",
+             "Open! Just for a little while."
+            ],
+            [
+             "wait",
+             1.2
+            ],
+            [
+             "sound",
+             "bell"
+            ],
+            [
+             "set",
+             "next1"
+            ],
+            [
+             "wait",
+             0.4
+            ],
+            [
+             "think",
+             "Oh! Somebody’s here already."
+            ]
+           ]
+          ],
+          [
+           "Leave it closed",
+           [
+            [
+             "think",
+             "The letter was very clear."
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kitchen",
+     "name": "Kitchen",
+     "x": 274,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 288,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "kitchen",
+         62
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "library": {
+   "name": "Library",
+   "min": 14,
+   "max": 304,
+   "dark": 0.56,
+   "lights": [
+    {
+     "x": 151,
+     "y": 52,
+     "r": 72
+    },
+    {
+     "x": 88,
+     "y": 108,
+     "r": 58,
+     "flicker": true
+    },
+    {
+     "x": 268,
+     "y": 74,
+     "r": 64,
+     "flicker": true
+    }
+   ],
+   "flames": [
+    [
+     88,
+     114
+    ],
+    [
+     268,
+     74
+    ]
+   ],
+   "props": [
+    {
+     "art": "emberbook",
+     "x": 96,
+     "y": 114,
+     "if": "!knows:ember"
+    },
+    {
+     "art": "cabinetbook",
+     "x": 184,
+     "y": 78,
+     "if": "!knows:farewell"
+    }
+   ],
+   "moss": {
+    "x": 230,
+    "y": 84
+   },
+   "hiders": [
+    {
+     "art": "hiderBook",
+     "x": 292,
+     "y": 134,
+     "base": 138,
+     "range": 44
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      46,
+      20
+     ],
+     [
+      126,
+      20
+     ],
+     [
+      126,
+      60
+     ]
+    ],
+    [
+     [
+      212,
+      24
+     ],
+     [
+      300,
+      18
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "emberbook",
+     "name": "Little red book",
+     "x": 94,
+     "y": 108,
+     "w": 22,
+     "h": 16,
+     "walk": 104,
+     "if": "!knows:ember",
+     "click": [
+      {
+       "do": [
+        [
+         "sound",
+         "spell"
+        ],
+        [
+         "learn",
+         "ember",
+         null
+        ],
+        [
+         "think",
+         "“Ember: a small, friendly fire.” Learned from a book, so I can cast it as often as I like."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pile",
+     "name": "Pile of books",
+     "x": 76,
+     "y": 110,
+     "w": 44,
+     "h": 28,
+     "walk": 98,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Her “to read” pile. It was shorter yesterday."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lectern",
+     "name": "Recipe book",
+     "x": 136,
+     "y": 88,
+     "w": 30,
+     "h": 48,
+     "walk": 150,
+     "click": [
+      {
+       "if": [
+        "!letter",
+        "!recipe"
+       ],
+       "do": [
+        [
+         "think",
+         "Her recipe book. I’m not allowed to touch it without a reason. I should find her first."
+        ]
+       ]
+      },
+      {
+       "if": "!recipe",
+       "do": [
+        [
+         "set",
+         "recipe"
+        ],
+        [
+         "give",
+         "recipe"
+        ],
+        [
+         "read",
+         "recipe"
+        ],
+        [
+         "think",
+         "It says what goes in, but not where to find any of it. Typical."
+        ],
+        [
+         "think",
+         "Someone at the market might sell the everyday things. A moonpetal, though? That is not something you can find in the market."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "read",
+         "recipe"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cabinet",
+     "name": "Glass cabinet",
+     "x": 174,
+     "y": 52,
+     "w": 38,
+     "h": 82,
+     "walk": 192,
+     "click": [
+      {
+       "if": "knows:farewell",
+       "do": [
+        [
+         "think",
+         "Empty now, apart from some very old dust."
+        ]
+       ]
+      },
+      {
+       "if": "cabinet",
+       "do": [
+        [
+         "sound",
+         "spell"
+        ],
+        [
+         "learn",
+         "farewell",
+         null
+        ],
+        [
+         "think",
+         "“Farewell: sends a spirit away for good.” For good. That’s a long time."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Locked, with a tiny lock. The grey book inside is about spirits."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "key": [
+       {
+        "do": [
+         [
+          "sound",
+          "click"
+         ],
+         [
+          "take",
+          "key"
+         ],
+         [
+          "set",
+          "cabinet"
+         ],
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "learn",
+          "farewell",
+          null
+         ],
+         [
+          "think",
+          "It fits. “Farewell: sends a spirit away for good.” For good. That’s a long time."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "moss",
+     "name": "Moss",
+     "x": 222,
+     "y": 82,
+     "w": 44,
+     "h": 54,
+     "walk": 214,
+     "click": [
+      {
+       "if": "mossdone",
+       "do": [
+        [
+         "say",
+         "moss",
+         "My waistcoat closes again. Dignity is restored. Shh, now. Chapter nine."
+        ]
+       ]
+      },
+      {
+       "if": "mossasked",
+       "do": [
+        [
+         "say",
+         "moss",
+         "Any sign of my button? Brass. Very round. Try somewhere that things go missing."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "moss",
+         "Shh. Oh, it’s you. She left before sunrise. Didn’t tell me where either."
+        ],
+        [
+         "say",
+         "moss",
+         "If you’re wandering about anyway, do me a favour. My waistcoat has lost a button. Brass. Shiny."
+        ],
+        [
+         "say",
+         "moss",
+         "Bring it back and I’ll give you my bookmark. It’s a perfectly good scroll."
+        ],
+        [
+         "set",
+         "mossasked"
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "button": [
+       {
+        "do": [
+         [
+          "take",
+          "button"
+         ],
+         [
+          "set",
+          "mossdone"
+         ],
+         [
+          "say",
+          "moss",
+          "My button! You are a scholar. Here, the scroll. One use only, so aim well."
+         ],
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "learn",
+          "fetch",
+          1
+         ],
+         [
+          "think",
+          "Fetch. It brings down one thing that’s out of reach."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "say",
+          "moss",
+          "Very kind, but I’m mostly leaves myself. It would feel odd."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "shelves",
+     "name": "Bookshelves",
+     "x": 42,
+     "y": 20,
+     "w": 86,
+     "h": 90,
+     "walk": 78,
+     "click": [
+      {
+       "if": [
+        "owlasked",
+        "!toadbook"
+       ],
+       "do": [
+        [
+         "set",
+         "toadbook"
+        ],
+        [
+         "give",
+         "toadbook"
+        ],
+        [
+         "think",
+         "“Know Your Toads”. No owl could have read this one. I’ll bring something back for Moss."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "“Potions for the Impatient”. “Know Your Toads”. “Know Your Toads, Volume 2: Apologies”."
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "ember": [
+       {
+        "do": [
+         [
+          "think",
+          "Fire. In the library. Moss would never speak to me again."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "shelf2",
+     "name": "Tall shelf",
+     "x": 272,
+     "y": 20,
+     "w": 44,
+     "h": 108,
+     "walk": 286,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Something small just turned a page back there."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kitchen",
+     "name": "Kitchen",
+     "x": 6,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 22,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "kitchen",
+         300
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "attic": {
+   "name": "Attic",
+   "min": 46,
+   "max": 296,
+   "dark": 0.86,
+   "lights": [
+    {
+     "x": 240,
+     "y": 58,
+     "r": 40
+    },
+    {
+     "x": 160,
+     "y": 52,
+     "r": 150,
+     "if": "lantern",
+     "flicker": true
+    }
+   ],
+   "flames": [
+    {
+     "x": 160,
+     "y": 55,
+     "if": "lantern"
+    }
+   ],
+   "ghost": {
+    "x": 224,
+    "y": 60,
+    "if": [
+     "lantern",
+     "!banished"
+    ]
+   },
+   "props": [
+    {
+     "art": "ghosteyes",
+     "x": 232,
+     "y": 74,
+     "if": "!lantern"
+    },
+    {
+     "art": "tea",
+     "x": 205,
+     "y": 103,
+     "if": "befriended"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "hiderSock",
+     "x": 98,
+     "y": 102,
+     "base": 108,
+     "range": 40
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      60,
+      92
+     ],
+     [
+      118,
+      34
+     ],
+     [
+      150,
+      14
+     ]
+    ],
+    [
+     [
+      190,
+      24
+     ],
+     [
+      262,
+      90
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "lantern",
+     "name": "Lantern",
+     "x": 148,
+     "y": 34,
+     "w": 24,
+     "h": 34,
+     "walk": 152,
+     "click": [
+      {
+       "if": "lantern",
+       "do": [
+        [
+         "think",
+         "Much better. Slightly less doom."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "An old lantern. It needs a flame."
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "ember": [
+       {
+        "if": "lantern",
+        "do": [
+         [
+          "think",
+          "It’s already lit."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "set",
+          "lantern"
+         ],
+         [
+          "think",
+          "There! And... oh. Hello."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "ghost",
+     "name": "The ghost",
+     "x": 220,
+     "y": 56,
+     "w": 40,
+     "h": 62,
+     "walk": 194,
+     "if": [
+      "lantern",
+      "!banished"
+     ],
+     "click": [
+      {
+       "if": "befriended",
+       "do": [
+        [
+         "say",
+         "ghost",
+         "Lovely tea. Same time tomorrow?"
+        ]
+       ]
+      },
+      {
+       "if": "ghostmet",
+       "do": [
+        [
+         "say",
+         "ghost",
+         "So cold up here. Nobody puts the kettle on any more..."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "ghostmet"
+        ],
+        [
+         "say",
+         "ghost",
+         "Ooooh. Leave this... oh. You’re not the witch."
+        ],
+        [
+         "say",
+         "ghost",
+         "I only rattle so that somebody will come up. Nobody ever does."
+        ],
+        [
+         "say",
+         "ghost",
+         "It’s so cold. I laid the table years ago, you know. For company."
+        ],
+        [
+         "think",
+         "It doesn’t seem dangerous. Just cold and lonely. I could send it away... or not."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "tea": [
+       {
+        "do": [
+         [
+          "set",
+          "ghostmet"
+         ],
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "set",
+          "befriended"
+         ],
+         [
+          "set",
+          "ghostdone"
+         ],
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "say",
+          "ghost",
+          "For me? It’s warm. Oh, it’s warm."
+         ],
+         [
+          "say",
+          "ghost",
+          "I shan’t rattle again. Not unless you’d like me to."
+         ],
+         [
+          "card",
+          "friend"
+         ]
+        ]
+       }
+      ],
+      "cup": [
+       {
+        "do": [
+         [
+          "say",
+          "ghost",
+          "An empty cup. Yes. That’s how it feels."
+         ]
+        ]
+       }
+      ],
+      "leaves": [
+       {
+        "do": [
+         [
+          "think",
+          "Not much of a drink without hot water."
+         ]
+        ]
+       }
+      ],
+      "tin": [
+       {
+        "do": [
+         [
+          "say",
+          "ghost",
+          "Oh, I remember that tin..."
+         ]
+        ]
+       }
+      ],
+      "letter": [
+       {
+        "do": [
+         [
+          "say",
+          "ghost",
+          "“It rattles.” Well. That’s a bit hurtful."
+         ]
+        ]
+       }
+      ]
+     },
+     "spells": {
+      "farewell": [
+       {
+        "if": "befriended",
+        "do": [
+         [
+          "think",
+          "No. It lives here now."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "choose",
+          "Send the ghost away for good?",
+          [
+           [
+            "Cast Farewell",
+            [
+             [
+              "sound",
+              "gone"
+             ],
+             [
+              "set",
+              "banished"
+             ],
+             [
+              "set",
+              "ghostdone"
+             ],
+             [
+              "think",
+              "Goodbye, whoever you were."
+             ],
+             [
+              "card",
+              "gone"
+             ]
+            ]
+           ],
+           [
+            "Not yet",
+            [
+             [
+              "think",
+              "Not yet. Maybe there’s another way."
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       }
+      ],
+      "ember": [
+       {
+        "do": [
+         [
+          "say",
+          "ghost",
+          "A kind thought, but it goes straight through me."
+         ]
+        ]
+       }
+      ],
+      "fetch": [
+       {
+        "do": [
+         [
+          "think",
+          "You can’t fetch a ghost. It’s only going to work once, so I’ll save it."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "teatable",
+     "name": "Little table",
+     "x": 194,
+     "y": 98,
+     "w": 32,
+     "h": 40,
+     "walk": 194,
+     "click": [
+      {
+       "if": "!lantern",
+       "do": [
+        [
+         "think",
+         "Too dark to see. I need a light."
+        ]
+       ]
+      },
+      {
+       "if": "befriended",
+       "do": [
+        [
+         "think",
+         "Two chairs, one cup, one very happy ghost."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Laid for two. The dust is as thick as a tablecloth."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "trunk",
+     "name": "Old trunk",
+     "x": 70,
+     "y": 104,
+     "w": 46,
+     "h": 32,
+     "walk": 94,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Something inside is holding the lid shut. Politely."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dummy",
+     "name": "Dress form",
+     "x": 122,
+     "y": 72,
+     "w": 24,
+     "h": 64,
+     "walk": 134,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "It’s only a dress form. It was facing the other way a second ago."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "boxes",
+     "name": "Boxes",
+     "x": 280,
+     "y": 94,
+     "w": 38,
+     "h": 44,
+     "walk": 284,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "“Curses, misc.” I’m not opening that one."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hatch",
+     "name": "Down to your room",
+     "x": 12,
+     "y": 110,
+     "w": 46,
+     "h": 32,
+     "walk": 52,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "bedroom",
+         236
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "landing": {
+   "name": "Landing",
+   "min": 14,
+   "max": 304,
+   "dark": 0.6,
+   "lights": [
+    {
+     "x": 62,
+     "y": 70,
+     "r": 84,
+     "flicker": true
+    },
+    {
+     "x": 214,
+     "y": 70,
+     "r": 92,
+     "flicker": true
+    }
+   ],
+   "flames": [
+    [
+     62,
+     70
+    ],
+    [
+     214,
+     70
+    ]
+   ],
+   "props": [],
+   "hiders": [
+    {
+     "art": "hiderSock",
+     "x": 218,
+     "y": 112,
+     "base": 116,
+     "range": 40
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      30,
+      24
+     ],
+     [
+      120,
+      16
+     ],
+     [
+      150,
+      28
+     ]
+    ],
+    [
+     [
+      250,
+      20
+     ],
+     [
+      312,
+      40
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "bedroom",
+     "name": "Your room",
+     "x": 8,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 24,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "bedroom",
+         290
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bath",
+     "name": "Bathroom",
+     "x": 82,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 98,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "bathroom",
+         28
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "witchdoor",
+     "name": "The witch’s room",
+     "x": 156,
+     "y": 58,
+     "w": 40,
+     "h": 70,
+     "walk": 176,
+     "click": [
+      {
+       "if": "!letter",
+       "do": [
+        [
+         "think",
+         "I knocked. No answer. I’ll try the kitchen before I do anything brave."
+        ]
+       ]
+      },
+      {
+       "if": "!witchroomseen",
+       "do": [
+        [
+         "set",
+         "witchroomseen"
+        ],
+        [
+         "go",
+         "witchroom",
+         286
+        ],
+        [
+         "think",
+         "I’m not supposed to be in here. Then again, she didn’t lock it."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "go",
+         "witchroom",
+         286
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "portrait",
+     "name": "Portrait",
+     "x": 122,
+     "y": 34,
+     "w": 26,
+     "h": 34,
+     "walk": 134,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Orsolwyn’s old teacher. Her eyes follow you around, but only if you’re slouching."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pot",
+     "name": "Big flower pot",
+     "x": 212,
+     "y": 90,
+     "w": 30,
+     "h": 46,
+     "walk": 226,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "The plant is fine. The plant has ears."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stairs",
+     "name": "Down to the kitchen",
+     "x": 256,
+     "y": 70,
+     "w": 60,
+     "h": 66,
+     "walk": 284,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "kitchen",
+         26
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "witchroom": {
+   "name": "The witch’s room",
+   "min": 100,
+   "max": 304,
+   "dark": 0.66,
+   "lights": [
+    {
+     "x": 134,
+     "y": 58,
+     "r": 84
+    },
+    {
+     "x": 196,
+     "y": 90,
+     "r": 74,
+     "flicker": true
+    }
+   ],
+   "flames": [
+    [
+     204,
+     90
+    ]
+   ],
+   "props": [
+    {
+     "art": "duskbook",
+     "x": 162,
+     "y": 91,
+     "if": "!knows:dusk"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "hiderBook",
+     "x": 30,
+     "y": 98,
+     "base": 101,
+     "range": 84
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      110,
+      20
+     ],
+     [
+      180,
+      16
+     ],
+     [
+      230,
+      30
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "duskbook",
+     "name": "Midnight-blue book",
+     "x": 160,
+     "y": 88,
+     "w": 20,
+     "h": 12,
+     "walk": 160,
+     "if": "!knows:dusk",
+     "click": [
+      {
+       "do": [
+        [
+         "sound",
+         "spell"
+        ],
+        [
+         "learn",
+         "dusk",
+         null
+        ],
+        [
+         "think",
+         "“Dusk: makes a small patch of night.” It’s from a book, so I can use it whenever I like."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "jar",
+     "name": "Jar marked “Emergencies”",
+     "x": 181,
+     "y": 84,
+     "w": 13,
+     "h": 16,
+     "walk": 186,
+     "click": [
+      {
+       "if": "jarcoin",
+       "do": [
+        [
+         "think",
+         "Empty. I hope there isn’t a second emergency."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "jarcoin"
+        ],
+        [
+         "give",
+         "coin"
+        ],
+        [
+         "think",
+         "One coin. I’d say this is an emergency. A small one."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "name": "Writing desk",
+     "x": 152,
+     "y": 98,
+     "w": 62,
+     "h": 38,
+     "walk": 182,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Her diary. Today’s page just says “Mission”. So does yesterday’s, crossed out."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mirror",
+     "name": "Tall mirror",
+     "x": 226,
+     "y": 62,
+     "w": 30,
+     "h": 74,
+     "walk": 240,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "My reflection waved first."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "name": "Window",
+     "x": 116,
+     "y": 38,
+     "w": 38,
+     "h": 44,
+     "walk": 134,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "You can see the whole town from here. And the forest, looking back."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bed",
+     "name": "The witch’s bed",
+     "x": 6,
+     "y": 40,
+     "w": 92,
+     "h": 96,
+     "walk": 104,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Not slept in. She must have left in the middle of the night."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "landing",
+     "name": "Landing",
+     "x": 274,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 290,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "landing",
+         176
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bathroom": {
+   "name": "Bathroom",
+   "min": 14,
+   "max": 300,
+   "dark": 0.5,
+   "lights": [
+    {
+     "x": 140,
+     "y": 56,
+     "r": 110
+    },
+    {
+     "x": 262,
+     "y": 74,
+     "r": 60,
+     "flicker": true
+    }
+   ],
+   "flames": [
+    [
+     262,
+     74
+    ]
+   ],
+   "props": [],
+   "hiders": [
+    {
+     "art": "hiderSpoon",
+     "x": 116,
+     "y": 96,
+     "base": 105,
+     "range": 52
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      60,
+      20
+     ],
+     [
+      110,
+      30
+     ],
+     [
+      96,
+      90
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "tub",
+     "name": "Bathtub",
+     "x": 86,
+     "y": 84,
+     "w": 108,
+     "h": 54,
+     "walk": 172,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Someone’s been having a bubble bath. Someone small, with a spoon. The tap works, at least."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "can": [
+       {
+        "do": [
+         [
+          "sound",
+          "pour"
+         ],
+         [
+          "take",
+          "can"
+         ],
+         [
+          "give",
+          "canfull"
+         ],
+         [
+          "think",
+          "Glug, glug, glug. One full watering can, with bubbles."
+         ]
+        ]
+       }
+      ],
+      "canfull": [
+       {
+        "do": [
+         [
+          "think",
+          "It’s full already."
+         ]
+        ]
+       }
+      ],
+      "cat": [
+       {
+        "do": [
+         [
+          "say",
+          "pickle",
+          "NO."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "sink",
+     "name": "Sink and mirror",
+     "x": 214,
+     "y": 54,
+     "w": 34,
+     "h": 82,
+     "walk": 230,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Hat: crooked. Hair: everywhere. Perfect."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "name": "Window",
+     "x": 122,
+     "y": 32,
+     "w": 38,
+     "h": 42,
+     "walk": 140,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Steamed up. Someone has drawn a smiling toad on it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "towels",
+     "name": "Towels",
+     "x": 52,
+     "y": 62,
+     "w": 28,
+     "h": 50,
+     "walk": 66,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Embroidered with “Hers” and “Not Hers”."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "landing",
+     "name": "Landing",
+     "x": 8,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 24,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "landing",
+         98
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "garden": {
+   "name": "Garden",
+   "min": 14,
+   "max": 306,
+   "dark": 0.26,
+   "lights": [
+    {
+     "x": 220,
+     "y": 40,
+     "r": 240
+    }
+   ],
+   "flames": [],
+   "props": [
+    {
+     "art": "can",
+     "x": 112,
+     "y": 124,
+     "if": "!can"
+    },
+    {
+     "art": "wilted",
+     "x": 134,
+     "y": 104,
+     "if": "!watered"
+    },
+    {
+     "art": "fresh",
+     "x": 134,
+     "y": 104,
+     "if": "watered"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "mole",
+     "x": 206,
+     "y": 100,
+     "base": 136,
+     "range": 44
+    }
+   ],
+   "crawler": "butterfly",
+   "crawlers": [
+    [
+     [
+      140,
+      90
+     ],
+     [
+      180,
+      74
+     ],
+     [
+      226,
+      92
+     ]
+    ],
+    [
+     [
+      250,
+      92
+     ],
+     [
+      262,
+      70
+     ],
+     [
+      256,
+      60
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "can",
+     "name": "Watering can",
+     "x": 108,
+     "y": 120,
+     "w": 24,
+     "h": 18,
+     "walk": 118,
+     "if": "!can",
+     "click": [
+      {
+       "do": [
+        [
+         "set",
+         "can"
+        ],
+        [
+         "give",
+         "can"
+        ],
+        [
+         "think",
+         "Empty, of course. It needs filling up."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "beds",
+     "name": "Vegetable beds",
+     "x": 134,
+     "y": 100,
+     "w": 104,
+     "h": 38,
+     "walk": 186,
+     "click": [
+      {
+       "if": "watered",
+       "do": [
+        [
+         "think",
+         "Everything’s standing up. I think that turnip just winked at me."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Poor things. Even the weeds are lying down."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "canfull": [
+       {
+        "if": [
+         "!letter",
+         "!watered"
+        ],
+        "do": [
+         [
+          "sound",
+          "pour"
+         ],
+         [
+          "take",
+          "canfull"
+         ],
+         [
+          "give",
+          "can"
+         ],
+         [
+          "set",
+          "watered"
+         ],
+         [
+          "think",
+          "There you go. Drink up. She’ll be pleased when I find her."
+         ]
+        ]
+       },
+       {
+        "if": "!watered",
+        "do": [
+         [
+          "sound",
+          "pour"
+         ],
+         [
+          "take",
+          "canfull"
+         ],
+         [
+          "give",
+          "can"
+         ],
+         [
+          "set",
+          "watered"
+         ],
+         [
+          "think",
+          "There you go. Drink up. That’s one thing off the list."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "Any more and they’ll need boats."
+         ]
+        ]
+       }
+      ],
+      "can": [
+       {
+        "do": [
+         [
+          "think",
+          "The can’s empty. I need to fill it somewhere."
+         ]
+        ]
+       }
+      ]
+     },
+     "spells": {
+      "rain": [
+       {
+        "if": "!watered",
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "spend",
+          "rain"
+         ],
+         [
+          "set",
+          "watered"
+         ],
+         [
+          "think",
+          "A tiny cloud, just for the turnips! That’s one thing off the list."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "They’ve had plenty. I’ll save it."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "well",
+     "name": "Well",
+     "x": 66,
+     "y": 66,
+     "w": 42,
+     "h": 70,
+     "walk": 88,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "No bucket. There’s a note on the rope: “Gone up in the world. Yours, the bucket.”"
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "can": [
+       {
+        "do": [
+         [
+          "think",
+          "I can’t reach the water. There must be a tap somewhere in the house."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "scarecrow",
+     "name": "Scarecrow",
+     "x": 242,
+     "y": 62,
+     "w": 28,
+     "h": 74,
+     "walk": 254,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "It’s wearing her third-best hat. The crows are taking turns to sit on it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "name": "Back to the kitchen",
+     "x": 10,
+     "y": 58,
+     "w": 36,
+     "h": 72,
+     "walk": 28,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "kitchen",
+         227
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gate",
+     "name": "Gate to the town",
+     "x": 278,
+     "y": 84,
+     "w": 40,
+     "h": 54,
+     "walk": 296,
+     "click": [
+      {
+       "if": "!letter",
+       "do": [
+        [
+         "think",
+         "I shouldn’t go out before I know where she is. I’ll look in the kitchen."
+        ]
+       ]
+      },
+      {
+       "if": "!townseen",
+       "do": [
+        [
+         "set",
+         "townseen"
+        ],
+        [
+         "go",
+         "town",
+         30
+        ],
+        [
+         "think",
+         "I hardly ever get to go into town by myself. It’s bigger without her."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "go",
+         "town",
+         30
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "town": {
+   "name": "Town square",
+   "width": 560,
+   "min": 14,
+   "max": 546,
+   "dark": 0.26,
+   "lights": [
+    {
+     "x": 250,
+     "y": 40,
+     "r": 260
+    },
+    {
+     "x": 140,
+     "y": 96,
+     "r": 50,
+     "flicker": true
+    },
+    {
+     "x": 415,
+     "y": 60,
+     "r": 120
+    }
+   ],
+   "flames": [],
+   "props": [],
+   "npcs": [
+    {
+     "art": "baker",
+     "x": 300,
+     "y": 104,
+     "if": "cust1"
+    },
+    {
+     "art": "singer",
+     "x": 372,
+     "y": 104,
+     "if": "shopdone"
+    }
+   ],
+   "hiders": [
+    {
+     "art": "hedgehog",
+     "x": 470,
+     "y": 108,
+     "base": 134,
+     "range": 44
+    }
+   ],
+   "crawler": "sparrow",
+   "crawlers": [
+    [
+     [
+      290,
+      49
+     ],
+     [
+      362,
+      49
+     ]
+    ],
+    [
+     [
+      186,
+      74
+     ],
+     [
+      216,
+      74
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "garden",
+     "name": "Garden gate",
+     "x": 2,
+     "y": 86,
+     "w": 34,
+     "h": 50,
+     "walk": 18,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "garden",
+         290
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shopfront",
+     "name": "The witch’s shop",
+     "x": 40,
+     "y": 48,
+     "w": 44,
+     "h": 84,
+     "walk": 62,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Our shop, from the outside. The sign says closed. The window says “come in anyway”."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hobbin",
+     "name": "Mr Hobbin’s house",
+     "x": 126,
+     "y": 76,
+     "w": 30,
+     "h": 54,
+     "walk": 141,
+     "click": [
+      {
+       "do": [
+        [
+         "sound",
+         "click"
+        ],
+        [
+         "go",
+         "neighbour",
+         28
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "notices",
+     "name": "Notice board",
+     "x": 184,
+     "y": 82,
+     "w": 34,
+     "h": 52,
+     "walk": 200,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "“LOST: Pickle. Grey, grumpy, answers to nothing. See Mr Hobbin, next door to the witch.”"
+        ],
+        [
+         "think",
+         "“The moon in the shrine has gone out. Can anyone help? Sister Ilva.”"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fountain",
+     "name": "Fountain",
+     "x": 228,
+     "y": 84,
+     "w": 52,
+     "h": 54,
+     "walk": 254,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Coins at the bottom. Taking wishes is very bad luck, even for a witch."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "coin": [
+       {
+        "do": [
+         [
+          "think",
+          "I can’t afford a wish today."
+         ]
+        ]
+       }
+      ],
+      "can": [
+       {
+        "do": [
+         [
+          "think",
+          "Fountain water’s full of wishes. I don’t want ambitious turnips."
+         ]
+        ]
+       }
+      ],
+      "cat": [
+       {
+        "do": [
+         [
+          "say",
+          "pickle",
+          "Don’t you dare."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "market",
+     "name": "Market",
+     "x": 294,
+     "y": 58,
+     "w": 64,
+     "h": 74,
+     "walk": 326,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "market",
+         30
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shrine",
+     "name": "Moon shrine",
+     "x": 400,
+     "y": 74,
+     "w": 34,
+     "h": 56,
+     "walk": 416,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "shrine",
+         28
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forest",
+     "name": "Path into the forest",
+     "x": 500,
+     "y": 60,
+     "w": 58,
+     "h": 78,
+     "walk": 534,
+     "click": [
+      {
+       "if": "!recipe",
+       "do": [
+        [
+         "think",
+         "The forest. I’d want a good reason to go in there. Maybe the potion recipe will give me one."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "go",
+         "forest",
+         28
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "neighbour": {
+   "name": "Mr Hobbin’s house",
+   "min": 14,
+   "max": 300,
+   "dark": 0.6,
+   "lights": [
+    {
+     "x": 146,
+     "y": 112,
+     "r": 120,
+     "flicker": true
+    },
+    {
+     "x": 262,
+     "y": 60,
+     "r": 72
+    }
+   ],
+   "flames": [],
+   "fire": {
+    "x": 146,
+    "y": 121
+   },
+   "props": [
+    {
+     "art": "cat",
+     "x": 186,
+     "y": 119,
+     "if": "catdone"
+    }
+   ],
+   "npcs": [
+    {
+     "art": "hobbin",
+     "x": 216,
+     "y": 106,
+     "flip": true
+    }
+   ],
+   "hiders": [
+    {
+     "art": "mouse",
+     "x": 274,
+     "y": 104,
+     "base": 106,
+     "range": 50
+    }
+   ],
+   "crawlers": [
+    [
+     [
+      40,
+      20
+     ],
+     [
+      110,
+      24
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "hobbin",
+     "name": "Mr Hobbin",
+     "x": 214,
+     "y": 104,
+     "w": 32,
+     "h": 56,
+     "walk": 194,
+     "click": [
+      {
+       "if": "catdone",
+       "do": [
+        [
+         "say",
+         "hobbin",
+         "He’s asleep. He only sleeps like that at home."
+        ]
+       ]
+      },
+      {
+       "if": "catasked",
+       "do": [
+        [
+         "say",
+         "hobbin",
+         "Any sign of Pickle? He was heading for the forest. He hates the forest."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "catasked"
+        ],
+        [
+         "say",
+         "hobbin",
+         "Oh! Orsolwyn’s girl. Come in, come in. Mind the empty basket."
+        ],
+        [
+         "say",
+         "hobbin",
+         "My Pickle chased a moth into the forest yesterday. He’s too proud to call for help."
+        ],
+        [
+         "say",
+         "hobbin",
+         "If you find him, I’ll make it worth your while."
+        ],
+        [
+         "think",
+         "Poor Mr Hobbin. I’ll keep my eyes open."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "cat": [
+       {
+        "do": [
+         [
+          "take",
+          "cat"
+         ],
+         [
+          "set",
+          "catasked"
+         ],
+         [
+          "set",
+          "catdone"
+         ],
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "say",
+          "hobbin",
+          "PICKLE! You terrible, wonderful animal!"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "say",
+          "hobbin",
+          "Here, a coin. And you’re always welcome for soup. Tell Orsolwyn too."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "give",
+          "cup"
+         ],
+         [
+          "say",
+          "hobbin",
+          "For me? How kind. Here’s your cup back. She trained you well."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "basket",
+     "name": "Cat basket",
+     "x": 180,
+     "y": 114,
+     "w": 32,
+     "h": 24,
+     "walk": 176,
+     "click": [
+      {
+       "if": "catdone",
+       "do": [
+        [
+         "say",
+         "pickle2",
+         "Mrr."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "Empty, but still warm-looking. There’s a lot of grey fur."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fire",
+     "name": "Fireplace",
+     "x": 116,
+     "y": 64,
+     "w": 60,
+     "h": 72,
+     "walk": 146,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "A proper, ordinary fire. It doesn’t talk or anything."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clock",
+     "name": "Tall clock",
+     "x": 62,
+     "y": 46,
+     "w": 26,
+     "h": 90,
+     "walk": 76,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Half past soup. I don’t think it’s a very good clock."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "name": "Window",
+     "x": 238,
+     "y": 36,
+     "w": 48,
+     "h": 50,
+     "walk": 262,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "He can see right into our garden. So he does know about the turnips."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "town",
+     "name": "Town square",
+     "x": 8,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 24,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "town",
+         141
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "market": {
+   "name": "Market",
+   "width": 880,
+   "min": 14,
+   "max": 862,
+   "dark": 0.24,
+   "lights": [
+    {
+     "x": 160,
+     "y": 50,
+     "r": 240
+    },
+    {
+     "x": 460,
+     "y": 50,
+     "r": 240
+    },
+    {
+     "x": 740,
+     "y": 50,
+     "r": 240
+    }
+   ],
+   "flames": [],
+   "npcs": [
+    {
+     "art": "wenna",
+     "x": 82,
+     "y": 76
+    },
+    {
+     "art": "dob",
+     "x": 198,
+     "y": 76,
+     "flip": true
+    },
+    {
+     "art": "bram",
+     "x": 348,
+     "y": 76
+    },
+    {
+     "art": "oriel",
+     "x": 464,
+     "y": 76,
+     "flip": true
+    },
+    {
+     "art": "thessa",
+     "x": 580,
+     "y": 76
+    },
+    {
+     "art": "fen",
+     "x": 696,
+     "y": 76,
+     "flip": true
+    },
+    {
+     "art": "nettie",
+     "x": 812,
+     "y": 86,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "art": "herbstall",
+     "x": 58,
+     "y": 102
+    },
+    {
+     "art": "saltstall",
+     "x": 174,
+     "y": 102
+    },
+    {
+     "art": "piestall",
+     "x": 324,
+     "y": 102
+    },
+    {
+     "art": "curiostall",
+     "x": 440,
+     "y": 102
+    },
+    {
+     "art": "clothstall",
+     "x": 556,
+     "y": 102
+    },
+    {
+     "art": "clockstall",
+     "x": 672,
+     "y": 102
+    },
+    {
+     "art": "fortunetable",
+     "x": 800,
+     "y": 118
+    }
+   ],
+   "hiders": [
+    {
+     "art": "mouse",
+     "x": 272,
+     "y": 104,
+     "base": 112,
+     "range": 42
+    }
+   ],
+   "crawler": "sparrow",
+   "crawlers": [
+    [
+     [
+      60,
+      45
+     ],
+     [
+      128,
+      45
+     ]
+    ],
+    [
+     [
+      442,
+      45
+     ],
+     [
+      512,
+      45
+     ]
+    ],
+    [
+     [
+      676,
+      45
+     ],
+     [
+      744,
+      45
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "wenna",
+     "name": "Wenna’s herb stall",
+     "x": 56,
+     "y": 50,
+     "w": 82,
+     "h": 88,
+     "walk": 98,
+     "click": [
+      {
+       "if": [
+        "!recipe",
+        "!thyme"
+       ],
+       "do": [
+        [
+         "say",
+         "wenna",
+         "Fresh herbs! Oh, it’s the witch’s girl. What are you after today?"
+        ],
+        [
+         "think",
+         "Good question. I don’t know what goes into the potion yet. I should look in the library first."
+        ]
+       ]
+      },
+      {
+       "if": "thyme",
+       "do": [
+        [
+         "say",
+         "wenna",
+         "Enjoy the thyme! Ha. I say that to everyone."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "wenna",
+         "Fresh herbs! Oh, it’s the witch’s girl. Silver thyme, is it? One coin a bunch."
+        ],
+        [
+         "if",
+         "has:coin",
+         [
+          [
+           "choose",
+           "Buy silver thyme for one coin?",
+           [
+            [
+             "Buy it",
+             [
+              [
+               "take",
+               "coin"
+              ],
+              [
+               "set",
+               "thyme"
+              ],
+              [
+               "give",
+               "thyme"
+              ],
+              [
+               "say",
+               "wenna",
+               "There. Picked this morning, still a bit surprised about it."
+              ],
+              [
+               "if",
+               [
+                "thyme",
+                "salt",
+                "petal",
+                "!gathered"
+               ],
+               [
+                [
+                 "set",
+                 "gathered"
+                ],
+                [
+                 "think",
+                 "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+                ],
+                [
+                 "think",
+                 "Or... there’s a cauldron in the shop. I could brew it myself."
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "Not now",
+             []
+            ]
+           ]
+          ]
+         ],
+         [
+          [
+           "think",
+           "I don’t have any coins. She keeps some for emergencies, in her room. Or I could earn one."
+          ]
+         ]
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "coin": [
+       {
+        "if": [
+         "!recipe",
+         "!thyme"
+        ],
+        "do": [
+         [
+          "think",
+          "I shouldn’t buy anything before I know what the potion needs."
+         ]
+        ]
+       },
+       {
+        "if": "!thyme",
+        "do": [
+         [
+          "take",
+          "coin"
+         ],
+         [
+          "set",
+          "thyme"
+         ],
+         [
+          "give",
+          "thyme"
+         ],
+         [
+          "say",
+          "wenna",
+          "One bunch of silver thyme. Picked this morning, still a bit surprised about it."
+         ],
+         [
+          "if",
+          [
+           "thyme",
+           "salt",
+           "petal",
+           "!gathered"
+          ],
+          [
+           [
+            "set",
+            "gathered"
+           ],
+           [
+            "think",
+            "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+           ],
+           [
+            "think",
+            "Or... there’s a cauldron in the shop. I could brew it myself."
+           ]
+          ]
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "I’ve got my thyme already."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "say",
+          "wenna",
+          "Oh, not for me. Dob’s the one who’s freezing."
+         ]
+        ]
+       }
+      ],
+      "cat": [
+       {
+        "do": [
+         [
+          "say",
+          "wenna",
+          "Isn’t that Hobbin’s cat? Keep him away from the catnip."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "dob",
+     "name": "Dob’s salt stall",
+     "x": 172,
+     "y": 50,
+     "w": 82,
+     "h": 88,
+     "walk": 214,
+     "click": [
+      {
+       "if": "salt",
+       "do": [
+        [
+         "say",
+         "dob",
+         "Can feel m’fingers again. Marvellous things, fingers."
+        ]
+       ]
+      },
+      {
+       "if": "!recipe",
+       "do": [
+        [
+         "say",
+         "dob",
+         "Salt? Plain, pink, river? Brrr. Sorry. I’ve not felt my fingers since Tuesday."
+        ],
+        [
+         "think",
+         "I don’t know what the potion needs yet. He could use something hot, though."
+        ]
+       ]
+      },
+      {
+       "if": "dobowes",
+       "do": [
+        [
+         "set",
+         "salt"
+        ],
+        [
+         "give",
+         "salt"
+        ],
+        [
+         "say",
+         "dob",
+         "River salt, is it? No coin needed. I still owe you for that tea."
+        ],
+        [
+         "if",
+         [
+          "thyme",
+          "salt",
+          "petal",
+          "!gathered"
+         ],
+         [
+          [
+           "set",
+           "gathered"
+          ],
+          [
+           "think",
+           "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+          ],
+          [
+           "think",
+           "Or... there’s a cauldron in the shop. I could brew it myself."
+          ]
+         ]
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "dob",
+         "River salt. One coin. Or something hot. I’ve not felt my fingers since Tuesday."
+        ],
+        [
+         "if",
+         "has:coin",
+         [
+          [
+           "choose",
+           "Buy river salt for one coin?",
+           [
+            [
+             "Buy it",
+             [
+              [
+               "take",
+               "coin"
+              ],
+              [
+               "set",
+               "salt"
+              ],
+              [
+               "give",
+               "salt"
+              ],
+              [
+               "say",
+               "dob",
+               "Much obliged. I’ll buy myself a hot pie."
+              ],
+              [
+               "if",
+               [
+                "thyme",
+                "salt",
+                "petal",
+                "!gathered"
+               ],
+               [
+                [
+                 "set",
+                 "gathered"
+                ],
+                [
+                 "think",
+                 "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+                ],
+                [
+                 "think",
+                 "Or... there’s a cauldron in the shop. I could brew it myself."
+                ]
+               ]
+              ]
+             ]
+            ],
+            [
+             "Not now",
+             []
+            ]
+           ]
+          ]
+         ],
+         [
+          [
+           "think",
+           "Something hot. I could manage that. We have a kettle."
+          ]
+         ]
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "coin": [
+       {
+        "if": [
+         "!recipe",
+         "!salt"
+        ],
+        "do": [
+         [
+          "think",
+          "I shouldn’t buy anything before I know what the potion needs."
+         ]
+        ]
+       },
+       {
+        "if": "!salt",
+        "do": [
+         [
+          "take",
+          "coin"
+         ],
+         [
+          "set",
+          "salt"
+         ],
+         [
+          "give",
+          "salt"
+         ],
+         [
+          "say",
+          "dob",
+          "Much obliged. I’ll buy myself a hot pie."
+         ],
+         [
+          "if",
+          [
+           "thyme",
+           "salt",
+           "petal",
+           "!gathered"
+          ],
+          [
+           [
+            "set",
+            "gathered"
+           ],
+           [
+            "think",
+            "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+           ],
+           [
+            "think",
+            "Or... there’s a cauldron in the shop. I could brew it myself."
+           ]
+          ]
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "I’ve got my salt already."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "if": [
+         "!recipe",
+         "!salt"
+        ],
+        "do": [
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "give",
+          "cup"
+         ],
+         [
+          "set",
+          "dobowes"
+         ],
+         [
+          "say",
+          "dob",
+          "Oh, that’s the stuff. Here’s your cup. If you ever need salt, it’s on me."
+         ]
+        ]
+       },
+       {
+        "if": "!salt",
+        "do": [
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "set",
+          "salt"
+         ],
+         [
+          "give",
+          "salt"
+         ],
+         [
+          "say",
+          "dob",
+          "Oh, that’s the stuff. Take the salt, girl. Can I keep the cup?"
+         ],
+         [
+          "if",
+          [
+           "thyme",
+           "salt",
+           "petal",
+           "!gathered"
+          ],
+          [
+           [
+            "set",
+            "gathered"
+           ],
+           [
+            "think",
+            "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+           ],
+           [
+            "think",
+            "Or... there’s a cauldron in the shop. I could brew it myself."
+           ]
+          ]
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "give",
+          "cup"
+         ],
+         [
+          "say",
+          "dob",
+          "Another one? You’re an angel. Here’s your cup."
+         ]
+        ]
+       }
+      ],
+      "warm": [
+       {
+        "if": [
+         "recipe",
+         "!salt"
+        ],
+        "do": [
+         [
+          "take",
+          "warm"
+         ],
+         [
+          "set",
+          "salt"
+         ],
+         [
+          "give",
+          "salt"
+         ],
+         [
+          "say",
+          "dob",
+          "Pocket Summer! Ohhh. My toes are on holiday. Take the salt!"
+         ],
+         [
+          "if",
+          [
+           "thyme",
+           "salt",
+           "petal",
+           "!gathered"
+          ],
+          [
+           [
+            "set",
+            "gathered"
+           ],
+           [
+            "think",
+            "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+           ],
+           [
+            "think",
+            "Or... there’s a cauldron in the shop. I could brew it myself."
+           ]
+          ]
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "think",
+          "Dob would love this. Later, maybe."
+         ]
+        ]
+       }
+      ],
+      "leaves": [
+       {
+        "do": [
+         [
+          "say",
+          "dob",
+          "That’s... dry leaves. Hot was the important bit."
+         ]
+        ]
+       }
+      ]
+     },
+     "spells": {
+      "ember": [
+       {
+        "do": [
+         [
+          "say",
+          "dob",
+          "Whoa! Kind of you, but I’m rather attached to this beard."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "crates",
+     "name": "Crates",
+     "x": 266,
+     "y": 92,
+     "w": 46,
+     "h": 46,
+     "walk": 286,
+     "click": [
+      {
+       "if": "gear",
+       "do": [
+        [
+         "think",
+         "Crumbs, and a very small contented burp."
+        ]
+       ]
+      },
+      {
+       "if": "fenasked",
+       "do": [
+        [
+         "think",
+         "Two bright eyes, and a glint of brass. It won’t let go. It keeps sniffing towards the pies, though."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "“Turnips. This way up.” One of them is the other way up."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "bun": [
+       {
+        "do": [
+         [
+          "take",
+          "bun"
+         ],
+         [
+          "set",
+          "gear"
+         ],
+         [
+          "give",
+          "gear"
+         ],
+         [
+          "sound",
+          "pick"
+         ],
+         [
+          "think",
+          "Squeak! One bun gone, one brass gear left behind. A fair trade."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "bram",
+     "name": "Bram’s pies and buns",
+     "x": 322,
+     "y": 50,
+     "w": 82,
+     "h": 88,
+     "walk": 364,
+     "click": [
+      {
+       "if": "bunbought",
+       "do": [
+        [
+         "say",
+         "bram",
+         "Buns are all gone, love. You had the last one."
+        ]
+       ]
+      },
+      {
+       "if": "has:coin",
+       "do": [
+        [
+         "say",
+         "bram",
+         "One honey bun left! Still warm."
+        ],
+        [
+         "choose",
+         "Buy a honey bun for one coin?",
+         [
+          [
+           "Buy it",
+           [
+            [
+             "take",
+             "coin"
+            ],
+            [
+             "set",
+             "bunbought"
+            ],
+            [
+             "give",
+             "bun"
+            ],
+            [
+             "say",
+             "bram",
+             "Mind the sticky side. It’s all sticky side."
+            ]
+           ]
+          ],
+          [
+           "Not now",
+           []
+          ]
+         ]
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "bram",
+         "Pies! Buns! Smelling’s free, love. Eating’s a coin."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "coin": [
+       {
+        "if": "!bunbought",
+        "do": [
+         [
+          "take",
+          "coin"
+         ],
+         [
+          "set",
+          "bunbought"
+         ],
+         [
+          "give",
+          "bun"
+         ],
+         [
+          "say",
+          "bram",
+          "One honey bun. Mind the sticky side. It’s all sticky side."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "say",
+          "bram",
+          "All gone, love. Keep your coin."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "oriel",
+     "name": "Madame Oriel’s curiosities",
+     "x": 438,
+     "y": 50,
+     "w": 82,
+     "h": 88,
+     "walk": 480,
+     "click": [
+      {
+       "if": "globe",
+       "do": [
+        [
+         "say",
+         "oriel",
+         "That eyeball? Not for sale, darling. It’s still deciding."
+        ]
+       ]
+      },
+      {
+       "if": "orielasked",
+       "do": [
+        [
+         "say",
+         "oriel",
+         "An owl’s feather, darling. Freely given. Stolen ones only write lies."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "orielasked"
+        ],
+        [
+         "say",
+         "oriel",
+         "Curiosities, darling! Everything here is either priceless or worthless. I’ve lost the list."
+        ],
+        [
+         "say",
+         "oriel",
+         "I need a new quill to write another. Find me an owl’s feather, and you may have something from the good shelf."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "quill": [
+       {
+        "do": [
+         [
+          "take",
+          "quill"
+         ],
+         [
+          "set",
+          "orielasked"
+         ],
+         [
+          "set",
+          "globe"
+         ],
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "say",
+          "oriel",
+          "Marvellous! And freely given, I can tell. Here, darling. A snow globe. Don’t shake it at night."
+         ],
+         [
+          "think",
+          "That’s our house in there! I’ll put it on my windowsill."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "thessa",
+     "name": "Thessa’s cloth",
+     "x": 554,
+     "y": 50,
+     "w": 82,
+     "h": 88,
+     "walk": 596,
+     "click": [
+      {
+       "if": "scarf",
+       "do": [
+        [
+         "say",
+         "thessa",
+         "Red suits you. Come and show me when it needs mending."
+        ]
+       ]
+      },
+      {
+       "if": "parceldone",
+       "do": [
+        [
+         "say",
+         "thessa",
+         "She liked it? Oh, good! Here, I had some wool left over."
+        ],
+        [
+         "set",
+         "scarf"
+        ],
+        [
+         "sound",
+         "friend"
+        ],
+        [
+         "think",
+         "A scarf! A red one! I’m never taking it off."
+        ]
+       ]
+      },
+      {
+       "if": "thessaasked",
+       "do": [
+        [
+         "say",
+         "thessa",
+         "The parcel’s for Sister Ilva, in the shrine. Don’t squash it!"
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "thessa",
+         "Wool, linen, ribbon! Say, are you going past the shrine? I can’t leave the stall."
+        ],
+        [
+         "choose",
+         "Take Thessa’s parcel to Sister Ilva?",
+         [
+          [
+           "Of course",
+           [
+            [
+             "set",
+             "thessaasked"
+            ],
+            [
+             "give",
+             "parcel"
+            ],
+            [
+             "say",
+             "thessa",
+             "You’re a star. It’s a surprise, so no peeking."
+            ]
+           ]
+          ],
+          [
+           "Not right now",
+           [
+            [
+             "say",
+             "thessa",
+             "No trouble. It’ll keep."
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fen",
+     "name": "Fen’s clockwork",
+     "x": 670,
+     "y": 50,
+     "w": 82,
+     "h": 88,
+     "walk": 712,
+     "click": [
+      {
+       "if": "beetle",
+       "do": [
+        [
+         "say",
+         "fen",
+         "Everything’s ticking! Well. Everything that should be."
+        ]
+       ]
+      },
+      {
+       "if": "fenasked",
+       "do": [
+        [
+         "say",
+         "fen",
+         "Small, brass, lots of teeth. The gear, I mean. Not the mouse."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "fenasked"
+        ],
+        [
+         "say",
+         "fen",
+         "Careful, don’t lean on that! Sorry. I’m one gear short and the whole table’s stopped."
+        ],
+        [
+         "say",
+         "fen",
+         "It was here this morning. I blame the mice."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "gear": [
+       {
+        "do": [
+         [
+          "take",
+          "gear"
+         ],
+         [
+          "set",
+          "fenasked"
+         ],
+         [
+          "set",
+          "beetle"
+         ],
+         [
+          "give",
+          "coin"
+         ],
+         [
+          "sound",
+          "friend"
+         ],
+         [
+          "say",
+          "fen",
+          "That’s the one! Slightly chewed. Listen, it’s all ticking again! Take a coin. And take this beetle, he likes you."
+         ],
+         [
+          "think",
+          "A clockwork beetle! He can live on my desk."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "nettie",
+     "name": "Old Nettie, fortunes",
+     "x": 784,
+     "y": 60,
+     "w": 82,
+     "h": 78,
+     "walk": 800,
+     "click": [
+      {
+       "do": [
+        [
+         "cycle",
+         "fortune",
+         5
+        ],
+        [
+         "if",
+         "fortune=1",
+         [
+          [
+           "say",
+           "nettie",
+           "I see... a visitor in a high place. Cold hands. Good manners."
+          ]
+         ]
+        ],
+        [
+         "if",
+         "fortune=2",
+         [
+          [
+           "say",
+           "nettie",
+           "I see... seven ways for this day to end. Seven! Greedy little day."
+          ]
+         ]
+        ],
+        [
+         "if",
+         "fortune=3",
+         [
+          [
+           "say",
+           "nettie",
+           "I see... somebody humming when they really shouldn’t."
+          ]
+         ]
+        ],
+        [
+         "if",
+         "fortune=4",
+         [
+          [
+           "say",
+           "nettie",
+           "I see... turnips. I always see turnips. I think the ball’s broken."
+          ]
+         ]
+        ],
+        [
+         "if",
+         "fortune=0",
+         [
+          [
+           "say",
+           "nettie",
+           "I see... you, much older, in a much bigger hat."
+          ]
+         ]
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "coin": [
+       {
+        "do": [
+         [
+          "say",
+          "nettie",
+          "Keep it, pet. I already saw myself not taking it."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "town",
+     "name": "Town square",
+     "x": 2,
+     "y": 56,
+     "w": 40,
+     "h": 78,
+     "walk": 22,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "town",
+         326
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "shrine": {
+   "name": "Shrine of the Patient Moon",
+   "min": 14,
+   "max": 304,
+   "dark": 0.66,
+   "lights": [
+    {
+     "x": 62,
+     "y": 70,
+     "r": 64,
+     "flicker": true
+    },
+    {
+     "x": 292,
+     "y": 70,
+     "r": 64,
+     "flicker": true
+    },
+    {
+     "x": 160,
+     "y": 44,
+     "r": 170,
+     "if": "moonlit"
+    }
+   ],
+   "flames": [
+    [
+     92,
+     74
+    ],
+    [
+     292,
+     74
+    ]
+   ],
+   "npcs": [
+    {
+     "art": "ilva",
+     "x": 248,
+     "y": 106,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "art": "moondisc",
+     "x": 134,
+     "y": 18,
+     "if": "moonlit",
+     "glow": true
+    },
+    {
+     "art": "moonstone",
+     "x": 111,
+     "y": 84,
+     "dial": "m1",
+     "glow": true
+    },
+    {
+     "art": "moonstone",
+     "x": 151,
+     "y": 84,
+     "dial": "m2",
+     "glow": true
+    },
+    {
+     "art": "moonstone",
+     "x": 191,
+     "y": 84,
+     "dial": "m3",
+     "glow": true
+    }
+   ],
+   "hiders": [],
+   "crawlers": [
+    [
+     [
+      110,
+      14
+     ],
+     [
+      160,
+      8
+     ],
+     [
+      214,
+      14
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "m1",
+     "name": "First moon stone",
+     "x": 108,
+     "y": 82,
+     "w": 24,
+     "h": 54,
+     "walk": 120,
+     "click": [
+      {
+       "if": "moonlit",
+       "do": [
+        [
+         "think",
+         "They’ve settled. I’ll leave them be."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "sound",
+         "click"
+        ],
+        [
+         "cycle",
+         "m1",
+         4
+        ],
+        [
+         "if",
+         [
+          "m1=1",
+          "m2=2",
+          "m3=3"
+         ],
+         [
+          [
+           "set",
+           "moonlit"
+          ],
+          [
+           "set",
+           "shrineasked"
+          ],
+          [
+           "sound",
+           "friend"
+          ],
+          [
+           "think",
+           "It’s glowing! The whole room is glowing!"
+          ],
+          [
+           "say",
+           "ilva",
+           "She’s awake! Oh, you clever girl. The moon looks after those who look after her."
+          ],
+          [
+           "choose",
+           "Sister Ilva offers you a gift. You may take one.",
+           [
+            [
+             "A scroll of Rain (1 use)",
+             [
+              [
+               "sound",
+               "spell"
+              ],
+              [
+               "learn",
+               "rain",
+               1
+              ],
+              [
+               "say",
+               "ilva",
+               "For anything that’s thirsty. Read it outdoors, please. We learned that the hard way."
+              ]
+             ]
+            ],
+            [
+             "A small moon lamp",
+             [
+              [
+               "sound",
+               "pick"
+              ],
+              [
+               "give",
+               "moonlamp"
+              ],
+              [
+               "say",
+               "ilva",
+               "Real moonlight, for flowers that sleep all day."
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "name": "Second moon stone",
+     "x": 148,
+     "y": 82,
+     "w": 24,
+     "h": 54,
+     "walk": 160,
+     "click": [
+      {
+       "if": "moonlit",
+       "do": [
+        [
+         "think",
+         "They’ve settled. I’ll leave them be."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "sound",
+         "click"
+        ],
+        [
+         "cycle",
+         "m2",
+         4
+        ],
+        [
+         "if",
+         [
+          "m1=1",
+          "m2=2",
+          "m3=3"
+         ],
+         [
+          [
+           "set",
+           "moonlit"
+          ],
+          [
+           "set",
+           "shrineasked"
+          ],
+          [
+           "sound",
+           "friend"
+          ],
+          [
+           "think",
+           "It’s glowing! The whole room is glowing!"
+          ],
+          [
+           "say",
+           "ilva",
+           "She’s awake! Oh, you clever girl. The moon looks after those who look after her."
+          ],
+          [
+           "choose",
+           "Sister Ilva offers you a gift. You may take one.",
+           [
+            [
+             "A scroll of Rain (1 use)",
+             [
+              [
+               "sound",
+               "spell"
+              ],
+              [
+               "learn",
+               "rain",
+               1
+              ],
+              [
+               "say",
+               "ilva",
+               "For anything that’s thirsty. Read it outdoors, please. We learned that the hard way."
+              ]
+             ]
+            ],
+            [
+             "A small moon lamp",
+             [
+              [
+               "sound",
+               "pick"
+              ],
+              [
+               "give",
+               "moonlamp"
+              ],
+              [
+               "say",
+               "ilva",
+               "Real moonlight, for flowers that sleep all day."
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "name": "Third moon stone",
+     "x": 188,
+     "y": 82,
+     "w": 24,
+     "h": 54,
+     "walk": 200,
+     "click": [
+      {
+       "if": "moonlit",
+       "do": [
+        [
+         "think",
+         "They’ve settled. I’ll leave them be."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "sound",
+         "click"
+        ],
+        [
+         "cycle",
+         "m3",
+         4
+        ],
+        [
+         "if",
+         [
+          "m1=1",
+          "m2=2",
+          "m3=3"
+         ],
+         [
+          [
+           "set",
+           "moonlit"
+          ],
+          [
+           "set",
+           "shrineasked"
+          ],
+          [
+           "sound",
+           "friend"
+          ],
+          [
+           "think",
+           "It’s glowing! The whole room is glowing!"
+          ],
+          [
+           "say",
+           "ilva",
+           "She’s awake! Oh, you clever girl. The moon looks after those who look after her."
+          ],
+          [
+           "choose",
+           "Sister Ilva offers you a gift. You may take one.",
+           [
+            [
+             "A scroll of Rain (1 use)",
+             [
+              [
+               "sound",
+               "spell"
+              ],
+              [
+               "learn",
+               "rain",
+               1
+              ],
+              [
+               "say",
+               "ilva",
+               "For anything that’s thirsty. Read it outdoors, please. We learned that the hard way."
+              ]
+             ]
+            ],
+            [
+             "A small moon lamp",
+             [
+              [
+               "sound",
+               "pick"
+              ],
+              [
+               "give",
+               "moonlamp"
+              ],
+              [
+               "say",
+               "ilva",
+               "Real moonlight, for flowers that sleep all day."
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ilva",
+     "name": "Sister Ilva",
+     "x": 246,
+     "y": 104,
+     "w": 32,
+     "h": 56,
+     "walk": 228,
+     "click": [
+      {
+       "if": "moonlit",
+       "do": [
+        [
+         "say",
+         "ilva",
+         "Ansel is singing tonight. She’ll enjoy that. She’s very patient with him."
+        ]
+       ]
+      },
+      {
+       "if": "shrineasked",
+       "do": [
+        [
+         "say",
+         "ilva",
+         "My grandmother used to say our moon has three sisters, out among the trees. She said a lot of things."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "set",
+         "shrineasked"
+        ],
+        [
+         "say",
+         "ilva",
+         "Welcome, child. Forgive the dark. We keep the Patient Moon here, and she has gone out."
+        ],
+        [
+         "say",
+         "ilva",
+         "The three stones are part of it, I think. Nobody living remembers how."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "parcel": [
+       {
+        "do": [
+         [
+          "take",
+          "parcel"
+         ],
+         [
+          "set",
+          "parceldone"
+         ],
+         [
+          "say",
+          "ilva",
+          "From Thessa? Oh, a warm shawl! She noticed how cold it gets in here. Please thank her."
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "take",
+          "tea"
+         ],
+         [
+          "give",
+          "cup"
+         ],
+         [
+          "say",
+          "ilva",
+          "How thoughtful. We only ever get water here. Holy, but still water."
+         ]
+        ]
+       }
+      ]
+     },
+     "spells": {
+      "ember": [
+       {
+        "do": [
+         [
+          "say",
+          "ilva",
+          "A kind thought, but the moon doesn’t burn. She only shines."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "mural",
+     "name": "Old writing",
+     "x": 46,
+     "y": 46,
+     "w": 40,
+     "h": 58,
+     "walk": 68,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Most of it has worn away. “...wakes... ...grows... ...over us all.” It might be a hymn. Or a gardening tip."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "disc",
+     "name": "The Patient Moon",
+     "x": 134,
+     "y": 18,
+     "w": 52,
+     "h": 52,
+     "walk": 160,
+     "click": [
+      {
+       "if": "moonlit",
+       "do": [
+        [
+         "think",
+         "It feels like being looked at by someone kind."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "A great stone moon, gone dark."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "town",
+     "name": "Town square",
+     "x": 8,
+     "y": 58,
+     "w": 32,
+     "h": 70,
+     "walk": 24,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "town",
+         416
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "forest": {
+   "name": "Forest",
+   "width": 480,
+   "min": 14,
+   "max": 466,
+   "dark": 0.55,
+   "fireflies": true,
+   "lights": [
+    {
+     "x": 40,
+     "y": 60,
+     "r": 130
+    },
+    {
+     "x": 220,
+     "y": 60,
+     "r": 130
+    },
+    {
+     "x": 390,
+     "y": 80,
+     "r": 110
+    }
+   ],
+   "flames": [],
+   "props": [
+    {
+     "art": "cat",
+     "x": 142,
+     "y": 30,
+     "if": "!cat"
+    },
+    {
+     "art": "owl",
+     "x": 384,
+     "y": 61
+    }
+   ],
+   "hiders": [
+    {
+     "art": "shroom",
+     "x": 306,
+     "y": 112,
+     "base": 138,
+     "range": 44
+    },
+    {
+     "art": "shroom",
+     "x": 324,
+     "y": 112,
+     "base": 132,
+     "range": 56
+    }
+   ],
+   "crawler": "beetlebug",
+   "crawlers": [
+    [
+     [
+      196,
+      20
+     ],
+     [
+      196,
+      74
+     ],
+     [
+      204,
+      100
+     ]
+    ],
+    [
+     [
+      270,
+      30
+     ],
+     [
+      330,
+      20
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "cat",
+     "name": "Cat in the tree",
+     "x": 138,
+     "y": 26,
+     "w": 28,
+     "h": 22,
+     "walk": 132,
+     "if": "!cat",
+     "click": [
+      {
+       "if": "catasked",
+       "do": [
+        [
+         "say",
+         "pickle",
+         "Mrow."
+        ],
+        [
+         "think",
+         "It’s Pickle! He’s pretending he’s up there on purpose. I can’t reach him from here."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "pickle",
+         "Mrow."
+        ],
+        [
+         "think",
+         "A grey cat, high up in a tree. Somebody must be missing him."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "stool": [
+       {
+        "do": [
+         [
+          "climb"
+         ],
+         [
+          "set",
+          "cat"
+         ],
+         [
+          "give",
+          "cat"
+         ],
+         [
+          "think",
+          "Got you! Ow. Claws. Claws!"
+         ],
+         [
+          "down"
+         ]
+        ]
+       }
+      ],
+      "tea": [
+       {
+        "do": [
+         [
+          "say",
+          "pickle",
+          "Mrow?"
+         ],
+         [
+          "think",
+          "He’s a cat, not a ghost."
+         ]
+        ]
+       }
+      ]
+     },
+     "spells": {
+      "fetch": [
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "spend",
+          "fetch"
+         ],
+         [
+          "set",
+          "cat"
+         ],
+         [
+          "give",
+          "cat"
+         ],
+         [
+          "think",
+          "One floating, furious cat, delivered into my arms. And there goes the scroll."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "tree",
+     "name": "Tall tree",
+     "x": 108,
+     "y": 10,
+     "w": 30,
+     "h": 126,
+     "walk": 122,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Too smooth to climb. Only a cat would try. And then regret it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sign",
+     "name": "Signpost",
+     "x": 44,
+     "y": 82,
+     "w": 36,
+     "h": 54,
+     "walk": 62,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "“Town”, says one arm. “Not Town”, says the other."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stream",
+     "name": "Stream",
+     "x": 214,
+     "y": 126,
+     "w": 60,
+     "h": 50,
+     "walk": 244,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Cold, quick and full of opinions. The stepping stones are dry, though."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mushrooms",
+     "name": "Mushroom ring",
+     "x": 292,
+     "y": 112,
+     "w": 58,
+     "h": 30,
+     "walk": 322,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "Rule one: never step inside a mushroom ring. Rule two: never lick one either."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hollow",
+     "name": "Hollow tree",
+     "x": 370,
+     "y": 30,
+     "w": 50,
+     "h": 106,
+     "walk": 394,
+     "click": [
+      {
+       "if": "quill",
+       "do": [
+        [
+         "say",
+         "owl",
+         "Volume two is even better, I hear. Shh."
+        ]
+       ]
+      },
+      {
+       "if": "owlasked",
+       "do": [
+        [
+         "say",
+         "owl",
+         "A book I haven’t read. Then we’ll talk about feathers."
+        ]
+       ]
+      },
+      {
+       "if": "orielasked",
+       "do": [
+        [
+         "set",
+         "owlasked"
+        ],
+        [
+         "say",
+         "owl",
+         "A feather? I’m using them."
+        ],
+        [
+         "say",
+         "owl",
+         "But I’ve read every book in this forest. Both of them. Bring me a new one and I might moult."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "say",
+         "owl",
+         "Shh. I’ve just got to the good part."
+        ]
+       ]
+      }
+     ],
+     "items": {
+      "toadbook": [
+       {
+        "do": [
+         [
+          "take",
+          "toadbook"
+         ],
+         [
+          "set",
+          "quill"
+         ],
+         [
+          "give",
+          "quill"
+         ],
+         [
+          "sound",
+          "pick"
+         ],
+         [
+          "say",
+          "owl",
+          "Toads! Finally, some real literature. Here. It was loose anyway."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "town",
+     "name": "Back to town",
+     "x": 0,
+     "y": 50,
+     "w": 34,
+     "h": 88,
+     "walk": 18,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "town",
+         526
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "glade",
+     "name": "Deeper into the forest",
+     "x": 436,
+     "y": 50,
+     "w": 44,
+     "h": 88,
+     "walk": 458,
+     "click": [
+      {
+       "if": "!gladeseen",
+       "do": [
+        [
+         "set",
+         "gladeseen"
+        ],
+        [
+         "go",
+         "glade",
+         30
+        ],
+        [
+         "think",
+         "Oh. It’s beautiful in here. Even the birds are whispering."
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "go",
+         "glade",
+         30
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "glade": {
+   "name": "Moon glade",
+   "min": 14,
+   "max": 300,
+   "dark": 0.45,
+   "night": {
+    "if": "night",
+    "dark": 0.92
+   },
+   "fireflies": true,
+   "lights": [
+    {
+     "x": 160,
+     "y": 80,
+     "r": 150,
+     "if": "!night"
+    },
+    {
+     "x": 160,
+     "y": 112,
+     "r": 80,
+     "if": "petalopen"
+    },
+    {
+     "x": 250,
+     "y": 150,
+     "r": 70
+    }
+   ],
+   "flames": [],
+   "props": [
+    {
+     "art": "petalshut",
+     "x": 146,
+     "y": 98,
+     "if": [
+      "!petalopen",
+      "!petal"
+     ]
+    },
+    {
+     "art": "petalopen",
+     "x": 146,
+     "y": 98,
+     "if": [
+      "petalopen",
+      "!petal"
+     ],
+     "glow": true
+    }
+   ],
+   "hiders": [
+    {
+     "art": "sprig",
+     "x": 64,
+     "y": 100,
+     "base": 110,
+     "range": 54
+    }
+   ],
+   "crawler": "moth",
+   "crawlers": [
+    [
+     [
+      216,
+      60
+     ],
+     [
+      236,
+      40
+     ],
+     [
+      258,
+      62
+     ]
+    ]
+   ],
+   "spots": [
+    {
+     "id": "petal",
+     "name": "Pale flower",
+     "x": 144,
+     "y": 94,
+     "w": 32,
+     "h": 40,
+     "walk": 136,
+     "if": "!petal",
+     "click": [
+      {
+       "if": "petalopen",
+       "do": [
+        [
+         "sound",
+         "friend"
+        ],
+        [
+         "set",
+         "petal"
+        ],
+        [
+         "give",
+         "petal"
+        ],
+        [
+         "think",
+         "A moonpetal. It’s warm, like it’s been waiting."
+        ],
+        [
+         "if",
+         [
+          "thyme",
+          "salt",
+          "petal",
+          "!gathered"
+         ],
+         [
+          [
+           "set",
+           "gathered"
+          ],
+          [
+           "think",
+           "That’s everything for the Moonwake Draught! I can put it on the kitchen table for her."
+          ],
+          [
+           "think",
+           "Or... there’s a cauldron in the shop. I could brew it myself."
+          ]
+         ]
+        ]
+       ]
+      },
+      {
+       "do": [
+        [
+         "think",
+         "A moonpetal! But it’s shut tight. “Picked at night”, the recipe says. It only opens in the dark."
+        ]
+       ]
+      }
+     ],
+     "spells": {
+      "dusk": [
+       {
+        "if": "petalopen",
+        "do": [
+         [
+          "think",
+          "It’s open already."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "set",
+          "night"
+         ],
+         [
+          "set",
+          "petalopen"
+         ],
+         [
+          "think",
+          "Night, just for us. Look, it’s opening!"
+         ]
+        ]
+       }
+      ],
+      "fetch": [
+       {
+        "do": [
+         [
+          "think",
+          "Pulling it off shut would ruin it. It has to open first."
+         ]
+        ]
+       }
+      ],
+      "rain": [
+       {
+        "do": [
+         [
+          "think",
+          "It isn’t thirsty. It’s asleep."
+         ]
+        ]
+       }
+      ],
+      "ember": [
+       {
+        "do": [
+         [
+          "think",
+          "It’s a night flower. Fire is the wrong kind of light."
+         ]
+        ]
+       }
+      ]
+     },
+     "items": {
+      "moonlamp": [
+       {
+        "if": "petalopen",
+        "do": [
+         [
+          "think",
+          "It’s open already."
+         ]
+        ]
+       },
+       {
+        "do": [
+         [
+          "sound",
+          "spell"
+         ],
+         [
+          "set",
+          "petalopen"
+         ],
+         [
+          "think",
+          "It thinks it’s midnight. Look, it’s opening!"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "stones",
+     "name": "Standing stones",
+     "x": 196,
+     "y": 54,
+     "w": 72,
+     "h": 78,
+     "walk": 226,
+     "click": [
+      {
+       "do": [
+        [
+         "zoom",
+         "stones"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pool",
+     "name": "Still pool",
+     "x": 196,
+     "y": 138,
+     "w": 106,
+     "h": 28,
+     "walk": 250,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "The moon’s in the water, even though it isn’t in the sky."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "log",
+     "name": "Mossy log",
+     "x": 46,
+     "y": 98,
+     "w": 62,
+     "h": 36,
+     "walk": 78,
+     "click": [
+      {
+       "do": [
+        [
+         "think",
+         "It’s snoring. I’ll let the log sleep."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forest",
+     "name": "Back through the forest",
+     "x": 0,
+     "y": 50,
+     "w": 36,
+     "h": 88,
+     "walk": 18,
+     "click": [
+      {
+       "do": [
+        [
+         "go",
+         "forest",
+         450
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

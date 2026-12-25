@@ -3,12 +3,14 @@ extends Node2D
 
 signal arrived
 
-const SPEED := 215.0
-const SWING := 0.42              ## how far the legs open, in radians
 const LEG := 218.0               ## leg length in puppet units
 
 @onready var rig: Node2D = $Rig
 @onready var parts := {}
+var speed := 215.0
+var swing := 0.42                ## how far the legs open, in radians
+var scarf := false               ## a present from Sister Ilva
+var cup := 0.0                   ## seconds of drinking left
 var target := NAN
 var phase := 0.0
 var stride := 0.0                ## 0 standing, 1 walking
@@ -49,13 +51,13 @@ func _process(dt: float) -> void:
 	if not is_nan(target):
 		face(target)
 		var before := position.x
-		position.x = move_toward(position.x, target, SPEED * dt)
+		position.x = move_toward(position.x, target, speed * dt)
 		moved = absf(position.x - before)
 		if position.x == target:
 			target = NAN
 			arrived.emit()
 	stride = move_toward(stride, 1.0 if moved > 0.0 else 0.0, dt * 6.0)
-	phase += moved * PI / (2.0 * LEG * sin(SWING) * size)
+	phase += moved * PI / (2.0 * LEG * sin(swing) * size)
 	if moved == 0.0 and stride == 0.0:
 		phase = 0.0
 	_pose(dt)
@@ -64,13 +66,13 @@ func _pose(dt: float) -> void:
 	var s := sin(phase) * stride
 	var c := cos(phase) * stride
 	var breath := sin(clock * 1.9)
-	parts.NearLeg.rotation = -s * SWING
-	parts.FarLeg.rotation = s * SWING
+	parts.NearLeg.rotation = -s * swing
+	parts.FarLeg.rotation = s * swing
 	# the leg that swings forward leaves the floor a little
 	parts.NearLeg.position = home.NearLeg - Vector2(0, maxf(0.0, c) * 26.0)
 	parts.FarLeg.position = home.FarLeg - Vector2(0, maxf(0.0, -c) * 26.0)
 	# hips sink when the legs are apart, so the feet stay on the floor
-	rig.position.y = LEG * (1.0 - cos(s * SWING)) * size
+	rig.position.y = LEG * (1.0 - cos(s * swing)) * size
 	parts.Body.scale.y = home_scale("Body") * (1.0 + 0.010 * breath)
 	parts.Body.rotation = 0.03 * stride
 	var lift := Vector2(2.0 * stride, -3.0 * breath)
@@ -83,10 +85,20 @@ func _pose(dt: float) -> void:
 	parts.Braid.position = home.Braid + lift
 	parts.Braid.rotation = lerpf(parts.Braid.rotation, 0.16 * stride + 0.07 * sin(phase * 2.0 - 0.8) * stride + 0.02 * sin(clock * 1.3), 1.0 - exp(-8.0 * dt))
 	rig.scale.x = move_toward(rig.scale.x, facing * size, dt * size * 14.0)
+	$Rig/Scarf.visible = scarf
+	cup -= dt
+	$Rig/NearArm/Cup.visible = cup > 0.0
 	blink_in -= dt
 	parts.Head.texture = closed_eyes if blink_in < 0.12 else open_eyes
 	if blink_in < 0.0:
 		blink_in = randf_range(1.8, 5.0)
+
+func drink() -> void:
+	cup = 2.4
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "reach", 1.12, 0.5)
+	t.tween_interval(1.4)
+	t.tween_property(self, "reach", 0.0, 0.5)
 
 func home_scale(part: String) -> float:
 	return parts[part].get_meta("size", 1.0)
